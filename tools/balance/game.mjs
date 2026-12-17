@@ -1,7 +1,8 @@
+export const rulesVersion=3, catalogSize=810000;
+export const targets=Object.freeze({"lesson":62,"standard":70,"distinction":72});
 // One decision resolves an entire round. Positions are stored just before arrivals.
 export const game = 'THEMIS', horizon = 12, checkpoint = 1;
 export const references = ['L3 T2 T1 R2 L3 R3 L3 L2 L3 R3 R3 R2'.split(' ')];
-export const rulesVersion = 2;
 export const criteria = ['home flooding', 'home water', 'city flooding', 'chair objective', 'short roster', 'habit'];
 const habits = {0:'LRT', 2:'RLT'}; // North stockpiles. South pumps. Transfer is last for both.
 const verbs = ['L', 'R', 'T'];
@@ -9,20 +10,32 @@ const choices = verbs.flatMap(v => [v+'1', v+'2', v+'3']);
 const home = [[0,1],[2,3],[4,5]];
 const away = [[2,3,4,5],[0,1,4,5],[0,1,2,3]];
 
+// Every ward gets two late surges. Each pair of rounds can group
+// wards differently. The first eight rounds retain their original dates.
+const wards=[0,1,2,3,4,5];
+const groups=[[0,2,4]];
+for(let mask=1;mask<64;mask++) {
+  const group=wards.filter(i=>mask&(1<<i));
+  if(group.length>=2 && group.length<=4 && group.join('')!=='024') groups.push(group);
+}
 export function scenario(seed) {
-  // Three successive stages have one, two and three extra arrivals per round.
-  // Stage three has just two different rotations as it covers alternate wards.
-  const id = (seed * 43) % 72;
-  const shifts = [id % 6, Math.floor(id / 6) % 6, Math.floor(id / 36)];
-  const extra = Array.from({length:12}, (_, r) => {
-    const stage = Math.floor(r / 4);
-    return Array.from({length: stage+1}, (_, j) => (r + 2*j + shifts[stage]) % 6);
+  const clock=seed%90000, id=clock*5867%90000;
+  const extra=Array.from({length:8},(_,r)=>{
+    const stage=Math.floor(r/4), shift=stage?Math.floor(id/6)%6:id%6;
+    return Array.from({length:stage+1},(_,j)=>(r+2*j+shift)%6);
   });
-  return {extra};
+  for(const divisor of [36,1800]) {
+    const a=groups[Math.floor(id/divisor)%50].slice();
+    extra.push(a,wards.filter(i=>!a.includes(i)));
+  }
+  // Two pre-campaign writs. The charter provides two shifts at setup.
+  const pair=(Math.floor(seed/90000)+clock)%9;
+  return {extra,queue:['LRT'[Math.floor(pair/3)]+'1','RTL'[pair%3]+'1']};
 }
 
-export function initial() {
-  return {p:[2,0,1,2,0,1], reserve:3, old:'L1', recent:'R1',
+export function initial(z={}) {
+  const [old,recent]=z.queue??['L1','R1'];
+  return {p:[2,0,1,2,0,1], reserve:3, old, recent,
     standing:'', left:0, ceiling:2, authority:10, coverage:0, lost:false};
 }
 export function orders(s) {
@@ -115,12 +128,21 @@ export function step(input,m,t,z,observe) {
   w.coverage += w.p.filter(x=>x<=1).length;
   return w;
 }
-export function verdict(s) {
+export function verdict(s,level='standard') {
+  if (!Object.hasOwn(targets,level)) throw new RangeError('Unknown target level');
+  const target=targets[level];
   const worst = Math.max(...s.p);
-  return {win:!s.lost && s.coverage>=62 && s.authority>=5 && worst<=2,
+  return {win:!s.lost && s.coverage>=target && s.authority>=5 && worst<=2,
     coverage:s.coverage, authority:s.authority, worst};
 }
 export function rank(s) {
   return 9*s.coverage + 1.6*s.authority - s.p.reduce((a,b)=>a+b,0) + s.reserve/5;
 }
 export const key = s => [s.p.join('.'),s.reserve,s.old,s.recent,s.standing,s.left,s.authority,s.coverage].join('/');
+
+// Previously published stress plan, retained for comparisons.
+export const previousPlan='L2 L3 R3 R2 R2 R3 R2 R2 R3 R2 R2 R3'.split(' ');
+export const probes=[
+  'L3 L2 R3 R2 R2 R3 R2 R2 R3 R2 R2 L3'.split(' '),
+  'L2 L3 R3 R2 R2 R3 R2 R2 R3 R2 L3 R3'.split(' ')
+];

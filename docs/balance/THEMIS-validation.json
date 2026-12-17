@@ -1,0 +1,244 @@
+{
+  "game": "THEMIS",
+  "version": 3,
+  "size": 810000,
+  "targets": {
+    "lesson": 62,
+    "standard": 70,
+    "distinction": 72
+  },
+  "policy": null,
+  "checked": 24,
+  "verified": 24,
+  "wins": 10,
+  "illegal": 2,
+  "legalLosses": 12,
+  "rows": [
+    {
+      "seed": 643767,
+      "probe": {
+        "win": false,
+        "coverage": 69,
+        "authority": 9,
+        "worst": 1
+      },
+      "independent": "L3 L2 R1 R2 R2 R2 R2 L3 R2 L3 R2 R2"
+    },
+    {
+      "seed": 361345,
+      "probe": {
+        "win": false,
+        "coverage": 54,
+        "authority": 4,
+        "worst": 3
+      },
+      "independent": "R1 L3 L1 R2 R2 R2 R2 L3 L3 R3 R3 R1"
+    },
+    {
+      "seed": 661383,
+      "probe": {
+        "win": false,
+        "failed": 7
+      },
+      "independent": "L3 L2 R2 R2 R2 R2 R3 R2 R2 L3 L3 L3"
+    },
+    {
+      "seed": 720696,
+      "probe": {
+        "win": true,
+        "coverage": 72,
+        "authority": 9,
+        "worst": 1
+      },
+      "independent": "L3 R3 R2 R2 R2 R2 L3 R3 R3 L2 L3 R2"
+    },
+    {
+      "seed": 584905,
+      "probe": {
+        "win": true,
+        "coverage": 71,
+        "authority": 8,
+        "worst": 1
+      },
+      "independent": "L3 L1 R2 R3 L2 R2 R3 R1 L2 L3 R3 R3"
+    },
+    {
+      "seed": 11834,
+      "probe": {
+        "win": false,
+        "failed": 7
+      },
+      "independent": "R1 L3 L1 R2 R3 L3 L2 L3 L3 L3 R2 R2"
+    },
+    {
+      "seed": 299859,
+      "probe": {
+        "win": true,
+        "coverage": 70,
+        "authority": 9,
+        "worst": 1
+      },
+      "independent": "L3 L2 R1 R2 R2 R2 R2 R3 R2 R2 R3 R2"
+    },
+    {
+      "seed": 663978,
+      "probe": {
+        "win": false,
+        "coverage": 67,
+        "authority": 7,
+        "worst": 1
+      },
+      "independent": "R3 L2 R2 R2 R3 L3 L2 L3 R3 R3 R2 R2"
+    },
+    {
+      "seed": 574269,
+      "probe": {
+        "win": true,
+        "coverage": 72,
+        "authority": 9,
+        "worst": 0
+      },
+      "independent": "L3 L2 R1 R2 L3 R3 L3 L2 L3 L3 R3 R2"
+    },
+    {
+      "seed": 486171,
+      "probe": {
+        "win": false,
+        "failed": 7
+      },
+      "independent": "R3 L1 R2 L3 R3 L3 L2 L3 R3 R3 L3 L3"
+    },
+    {
+      "seed": 539943,
+      "probe": {
+        "win": false,
+        "illegal": 7
+      },
+      "independent": "R3 R3 R2 R2 R2 R2 R2 L2 L3 L2 R2 R3"
+    },
+    {
+      "seed": 468025,
+      "probe": {
+        "win": true,
+        "coverage": 71,
+        "authority": 9,
+        "worst": 2
+      },
+      "independent": "L3 L2 R1 R2 R3 L3 L2 R3 R2 R2 R3 R1"
+    },
+    {
+      "seed": 303498,
+      "probe": {
+        "win": true,
+        "coverage": 72,
+        "authority": 8,
+        "worst": 1
+      },
+      "independent": "L3 R3 R2 R2 R2 R2 R2 L3 L3 L3 R3 R2"
+    },
+    {
+      "seed": 62386,
+      "probe": {
+        "win": false,
+        "coverage": 68,
+        "authority": 9,
+        "worst": 2
+      },
+      "independent": "L3 L2 R1 R2 R2 R2 R2 R3 L3 R3 R2 R2"
+    },
+    {
+      "seed": 134068,
+      "probe": {
+        "win": false,
+        "coverage": 65,
+        "authority": 9,
+        "worst": 2
+      },
+      "independent": "L3 L2 R1 R2 R2 R2 R3 R2 R2 L3 L3 L1"
+    },
+    {
+      "seed": 184571,
+      "probe": {
+        "win": true,
+        "coverage": 72,
+        "authority": 9,
+        "worst": 1
+      },
+      "independent": "L3 R3 R2 R2 L3 R3 L3 L2 R3 R3 R2 R2"
+    },
+    {
+      "seed": 748160,
+      "probe": {
+        "win": true,
+        "coverage": 72,
+        "authority": 9,
+        "worst": 1
+      },
+      "independent": "L3 L2 R1 R2 R2 R2 L3 R3 R3 R3 L3 R1"
+    },
+    {
+      "seed": 175501,
+      "probe": {
+        "win": false,
+        "coverage": 69,
+        "authority": 9,
+        "worst": 1
+      },
+      "independent": "R3 L3 R2 R2 R2 R2 R2 R3 R3 T2 L3 R3"
+    },
+    {
+      "seed": 551240,
+      "probe": {
+        "win": true,
+        "coverage": 72,
+        "authority": 9,
+        "worst": 1
+      },
+      "independent": "L3 L2 R1 R2 R2 R2 R2 L3 L3 L3 R2 R2"
+    },
+    {
+      "seed": 320606,
+      "probe": {
+        "win": false,
+        "illegal": 7
+      },
+      "independent": "R3 L3 R3 T1 R2 R3 R2 R3 R2 L2 L2 L3"
+    },
+    {
+      "seed": 170601,
+      "probe": {
+        "win": false,
+        "failed": 7
+      },
+      "independent": "L3 L2 R2 L3 L3 R3 L3 L2 L3 L2 R3 R2"
+    },
+    {
+      "seed": 429475,
+      "probe": {
+        "win": false,
+        "coverage": 54,
+        "authority": 5,
+        "worst": 3
+      },
+      "independent": "R1 L3 L1 R2 R2 R3 L3 L2 R2 R3 R2 R2"
+    },
+    {
+      "seed": 614293,
+      "probe": {
+        "win": false,
+        "failed": 7
+      },
+      "independent": "L2 L3 R2 R2 R3 L3 L2 L3 L3 L3 R3 R3"
+    },
+    {
+      "seed": 28312,
+      "probe": {
+        "win": true,
+        "coverage": 72,
+        "authority": 9,
+        "worst": 1
+      },
+      "independent": "L3 L2 R1 R2 R2 R2 R2 R2 R3 R3 L3 R1"
+    }
+  ]
+}

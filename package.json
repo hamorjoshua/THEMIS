@@ -7,8 +7,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tools/balance/game.test.mjs",
+    "test": "node --test tools/balance/*.test.mjs",
     "balance": "node tools/balance/balance.mjs",
+    "report": "node tools/balance/report.mjs",
     "transfer": "node tools/balance/transfer.mjs",
     "stress": "node tools/balance/stress.mjs",
     "habits": "node tools/balance/habits.mjs",
@@ -16,6 +17,8 @@
     "exact": "node tools/balance/exact.mjs",
     "predict": "node tools/balance/predict.mjs",
     "cards": "node tools/balance/predict.mjs --cards",
-    "surges": "node tools/balance/surges.mjs"
+    "surges": "node tools/balance/surges.mjs",
+    "catalog": "node tools/balance/catalog.mjs",
+    "validation": "node tools/balance/validation.mjs"
   }
 }

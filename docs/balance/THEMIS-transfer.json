@@ -1,7 +1,13 @@
 {
   "game": "THEMIS",
-  "size": 72,
-  "references": 1,
+  "version": 3,
+  "size": 810000,
+  "targets": {
+    "lesson": 62,
+    "standard": 70,
+    "distinction": 72
+  },
+  "unseen": 480,
   "stats": [
     {
       "plan": [
@@ -18,28 +24,26 @@
         "R3",
         "R2"
       ],
-      "wins": 20,
-      "illegal": 2,
-      "losses": 50
-    },
-    {
-      "plan": [
-        "L3",
-        "T2",
-        "T1",
-        "R2",
-        "L3",
-        "R3",
-        "L3",
-        "L2",
-        "L3",
-        "R3",
-        "R3",
-        "R2"
-      ],
-      "wins": 20,
-      "illegal": 2,
-      "losses": 50
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 81,
+          "illegal": 41,
+          "losses": 358
+        },
+        "standard": {
+          "total": 480,
+          "wins": 22,
+          "illegal": 41,
+          "losses": 417
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 12,
+          "illegal": 41,
+          "losses": 427
+        }
+      }
     },
     {
       "plan": [
@@ -56,32 +60,66 @@
         "R2",
         "R3"
       ],
-      "wins": 72,
-      "illegal": 0,
-      "losses": 0
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 302,
+          "illegal": 26,
+          "losses": 152
+        },
+        "standard": {
+          "total": 480,
+          "wins": 117,
+          "illegal": 26,
+          "losses": 337
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 0,
+          "illegal": 26,
+          "losses": 454
+        }
+      }
     },
     {
       "plan": [
-        "T2",
         "L3",
-        "L1",
-        "R2",
-        "R2",
-        "R2",
+        "L2",
+        "R3",
         "R2",
         "R2",
         "R3",
+        "R2",
+        "R2",
         "R3",
-        "L1",
-        "L2"
+        "R2",
+        "R2",
+        "L3"
       ],
-      "wins": 36,
-      "illegal": 12,
-      "losses": 24
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 296,
+          "illegal": 24,
+          "losses": 160
+        },
+        "standard": {
+          "total": 480,
+          "wins": 202,
+          "illegal": 24,
+          "losses": 254
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 137,
+          "illegal": 24,
+          "losses": 319
+        }
+      }
     },
     {
       "plan": [
-        "L1",
+        "L2",
         "L3",
         "R3",
         "R2",
@@ -91,12 +129,29 @@
         "R2",
         "R3",
         "R2",
-        "R2",
+        "L3",
         "R3"
       ],
-      "wins": 36,
-      "illegal": 2,
-      "losses": 34
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 349,
+          "illegal": 0,
+          "losses": 131
+        },
+        "standard": {
+          "total": 480,
+          "wins": 67,
+          "illegal": 0,
+          "losses": 413
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 0,
+          "illegal": 0,
+          "losses": 480
+        }
+      }
     }
   ]
 }

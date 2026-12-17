@@ -1,6 +1,47 @@
 {
   "game": "THEMIS",
-  "plan": [
+  "version": 3,
+  "size": 810000,
+  "targets": {
+    "lesson": 62,
+    "standard": 70,
+    "distinction": 72
+  },
+  "strict": {
+    "plan": [
+      "L3",
+      "L2",
+      "R1",
+      "R3",
+      "R2",
+      "R3",
+      "R2",
+      "R2",
+      "R3",
+      "R2",
+      "L3",
+      "L3"
+    ],
+    "progress": [
+      21,
+      23,
+      26,
+      27
+    ],
+    "training": {
+      "total": 48,
+      "wins": 27,
+      "illegal": 5,
+      "losses": 16
+    },
+    "heldOut": {
+      "total": 480,
+      "wins": 195,
+      "illegal": 52,
+      "losses": 233
+    }
+  },
+  "previousPlan": [
     "L2",
     "L3",
     "R3",
@@ -14,13 +55,10 @@
     "R2",
     "R3"
   ],
-  "progress": [
-    48
-  ],
-  "training": 48,
-  "heldOut": 24,
-  "heldOutWins": 24,
-  "heldOutIllegal": 0,
-  "total": 72,
-  "totalWins": 72
+  "previousOnNewBoards": {
+    "total": 480,
+    "wins": 117,
+    "illegal": 26,
+    "losses": 337
+  }
 }
