@@ -3,74 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="dispatch.svg" type="image/svg+xml">
   <title>Until Further Notice · THEMIS</title>
-  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="desk.css">
   <script type="module" src="desk.mjs"></script>
 </head>
 <body>
 <main>
   <header>
-    <div><small>Water Board · Central</small><h1>Until Further Notice</h1></div>
-    <button id="choose" aria-haspopup="dialog">Calendars</button>
+    <div class="edition">
+      <span>THEMIS</span>
+      <button id="choose" aria-haspopup="dialog">Calendars</button>
+    </div>
+    <h1>Until Further<br>Notice</h1>
   </header>
   <p id="loading" role="status">Verifying the calendar…</p>
   <section id="desk" hidden>
-    <div class="line" id="round" tabindex="-1"></div>
-    <div id="resources" class="stats"></div>
-    <div class="paper">
-      <table id="water" aria-label="Ward water levels"></table>
-      <div class="key">0–1 earns coverage at close &nbsp; / &nbsp; <b>5+ costs authority</b></div>
+    <div class="play">
+      <div class="board">
+        <div class="line" id="round" tabindex="-1"></div>
+        <div id="resources" class="stats"></div>
+        <div class="paper">
+          <table id="water" aria-label="Ward water levels"></table>
+          <div class="key"><span>0–1 earns coverage</span><b>5+ costs authority</b></div>
+        </div>
+        <section id="inherited" aria-label="Orders in force"></section>
+      </div>
+      <div class="desk">
+        <section id="draft">
+          <p id="alternative" class="counter"></p>
+          <div class="clipboard">
+            <div class="line"><h2>Central ordinance</h2><span id="limit"></span></div>
+            <div role="group" aria-label="New Central order" class="buttons" id="verb">
+              <button value="L">Levy<small>+2 reserve · +1 outside</small></button><button value="R">Relief<small>−1 reserve · pump 2</small></button>
+            </div>
+            <div role="group" aria-label="Shifts on the new order" class="buttons" id="scope">
+              <button value="1">1 shift</button><button value="2">2 shifts</button><button value="3">3 shifts</button>
+            </div>
+            <div id="prediction" aria-live="polite">
+              <div id="deltas" class="stats"></div>
+              <p id="cost"></p>
+            </div>
+            <button id="sign" class="primary"></button>
+          </div>
+        </section>
+        <section id="last" hidden><h2>Last signed round</h2><div id="replies"></div></section>
+        <p id="finish" role="status"></p>
+        <section id="rematch" hidden>
+          <p id="challenge"></p>
+          <button id="adapt">Play this calendar</button>
+        </section>
+        <section id="trial" hidden>
+          <form id="rate">
+            <label for="effort">How difficult was this calendar?</label>
+            <input id="effort" type="number" min="1" max="5" required placeholder="1 very easy to 5 very hard">
+            <button class="primary" id="advance"></button>
+          </form>
+          <p id="problem" role="alert"></p>
+          <div id="review" hidden>
+            <h2>Pair results</h2>
+            <div id="comparison" aria-live="polite"></div>
+            <button id="save">Save pair results</button>
+            <p>Results stay in this tab until you start another campaign or reload. Saving downloads a JSON file.</p>
+          </div>
+        </section>
+        <details>
+          <summary>Standing orders and surge calendar</summary>
+          <p>Each round adds one water to every ward and three more to the listed wards.</p>
+          <ol id="surges"></ol>
+          <p>Central, North and South each run standing duty, the two inherited orders and their own draft in order. A three-shift order becomes standing duty for six sittings on retirement, replacing any previous duty.</p>
+          <p>Levy adds water outside and builds reserves. Relief spends reserves to pump water. North serves A and B, Central C and D, South E and F.</p>
+          <p>At close, each ward at 0 or 1 earns one coverage. Each ward at 5 or more costs one authority. On even rounds, if all wards are at 2 or below, regain one authority.</p>
+          <p>Standard requires at least 71 coverage, 5 authority and every ward at 2 or below after round 12.</p>
+        </details>
+        <p id="counts" role="status"></p>
+      </div>
     </div>
-    <section id="inherited" aria-label="Orders in force"></section>
-    <section id="draft">
-      <p id="alternative" class="counter"></p>
-      <div class="clipboard">
-      <div class="line"><h2>Central ordinance</h2><span id="limit"></span></div>
-      <div role="group" aria-label="New Central order" class="buttons" id="verb">
-        <button value="L">Levy<small>+2 reserve · +1 outside</small></button><button value="R">Relief<small>−1 reserve · pump 2</small></button>
-      </div>
-      <div role="group" aria-label="Shifts on the new order" class="buttons" id="scope">
-        <button value="1">1 shift</button><button value="2">2 shifts</button><button value="3">3 shifts</button>
-      </div>
-      <div id="prediction" aria-live="polite">
-        <div id="deltas" class="stats"></div>
-        <p id="cost"></p>
-
-      </div>
-      <button id="sign" class="primary"></button>
-      </div>
-    </section>
-    <section id="last" hidden><h2>Last signed round</h2><div id="replies"></div></section>
-    <p id="finish" role="status"></p>
-    <section id="rematch" hidden>
-      <p id="challenge"></p>
-      <button id="adapt">Play this calendar</button>
-    </section>
-    <section id="trial" hidden>
-      <form id="rate">
-        <label for="effort">How difficult was this calendar?</label>
-        <input id="effort" type="number" min="1" max="5" required placeholder="1 very easy to 5 very hard">
-        <button class="primary" id="advance"></button>
-      </form>
-      <p id="problem" role="alert"></p>
-      <div id="review" hidden>
-        <h2>Pair results</h2>
-        <div id="comparison" aria-live="polite"></div>
-        <button id="save">Save pair results</button>
-        <p>Results stay in this tab until you start another campaign or reload. Saving downloads a JSON file.</p>
-      </div>
-    </section>
-    <details>
-      <summary>Standing orders and surge calendar</summary>
-      <p>Each round adds one water to every ward and three more to the listed wards.</p>
-      <ol id="surges"></ol>
-      <p>Central, North and South each run standing duty, the two inherited orders and their own draft in order. A three-shift order becomes standing duty for six sittings on retirement, replacing any previous duty.</p>
-      <p>Levy adds water outside and builds reserves. Relief spends reserves to pump water. North serves A and B, Central C and D, South E and F.</p>
-      <p>At close, each ward at 0 or 1 earns one coverage. Each ward at 5 or more costs one authority. On even rounds, if all wards are at 2 or below, regain one authority.</p>
-      <p>Standard requires at least 71 coverage, 5 authority and every ward at 2 or below after round 12.</p>
-    </details>
-    <p id="counts" role="status"></p>
   </section>
   <dialog id="picker" aria-labelledby="pickerTitle">
     <div class="line"><h2 id="pickerTitle">Choose a calendar</h2><button id="cancel">Close</button></div>

@@ -6,7 +6,7 @@ Choose Levy or Relief and a shift count. The gauges show water before arrivals, 
 
 With two verbs, four opening writ pairs combine with 90,000 surge schedules. Earlier seed numbers do not identify equivalent campaigns.
 
-[View the portrait board](docs/portrait-board.png) · Central’s opening three-shift levy
+[Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · Central’s opening three-shift levy
 
 ## Rules and checks
 
