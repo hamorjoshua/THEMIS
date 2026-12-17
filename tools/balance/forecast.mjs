@@ -1,6 +1,6 @@
-import {orders,step,horizon} from './game.mjs';
+import {orders,central,horizon} from './game.mjs';
 
-const verbs = {L:'Levy', R:'Relief', T:'Transfer'};
+const verbs = {L:'Levy', R:'Relief'};
 export const shifts = n => n+' shift'+(n===1?'':'s');
 export const label = order => verbs[order[0]]+' × '+order[1];
 
@@ -34,7 +34,5 @@ export function forecast(state,order,round,scenario) {
   if (state.lost || !Number.isInteger(round) || round<1 || round>horizon || !orders(state).includes(order)) {
     throw Error('Illegal draft');
   }
-  const replies=[];
-  const next=step(state,order,round,scenario,reply=>replies.push(reply));
-  return {next,replies,cost:Math.max(0,Number(order[1])-state.ceiling)};
+  return {next:central(state,order,round,scenario),cost:Math.max(0,Number(order[1])-state.ceiling)};
 }

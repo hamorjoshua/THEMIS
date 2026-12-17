@@ -1,16 +1,15 @@
-# THEMIS
-The accumulation of political precedent
+# THEMIS · Until Further Notice
 
-Play **Until Further Notice** in a browser. Serve this directory over HTTP, for example with `python3 -m http.server 3000`, then open [the order desk](http://localhost:3000/). A campaign lasts 12 rounds and lives in the current tab. Reloading starts over.
+Serve the checkout with `python3 -m http.server 3000` and open [the game](http://localhost:3000/).
 
-Draft a Central order and change the number of shifts to see how each chair responds. **Sign** settles the round. **Calendars** groups 48 boards by the number of winning Standard routes. Enter any seed from 0 to 809999 to verify and count that specific board.
+Choose Levy or Relief and a shift count. The draft shows Central's sitting. **Sign** resolves North, South and the close. **Calendars** accepts seeds from 0 to 359999. Grouping the 48 development calendars runs locally on request and may take a minute. Choose a comparable pair to rate and replay. Progress lives in the tab.
 
-[Rules](DESIGN.md) · [Balance findings](docs/Balance-Findings.md) · [Blind rival exercise](rival.html)
+With two verbs, four opening writ pairs combine with 90,000 surge schedules. Earlier seed numbers do not identify equivalent campaigns.
 
-## Matched playtest
+## Rules and checks
 
-Under **Calendars**, choose a development seed from 0 to 47. **Play pair** offers the nearest other calendar in that route group by ratio. **Play in reverse** switches the order for another participant. Rate each campaign from 1 to 5. After both ratings the desk replays each winning plan on the other board without changing any orders. **Save pair results** downloads the two order histories, outcomes, ratings and replay results. Everything stays in the tab unless you save a file.
+[Rules 5](DESIGN.md) · [Provisional balance](BALANCE.md) · [Interface](THEME_AND_UX.md)
 
-After a single win on a development seed, the desk can instead offer a calendar in the same group where that particular plan fails. This choice is separate from the rating exercise. Custom calendars keep their existing single campaign and exact counts.
+Use Node.js 20 or newer. Run `npm test` for the rules and fixtures, then `npm run balance` for the three checks. No package installation is needed.
 
-See [how calendars are compared](docs/Balance-Findings.md#comparing-two-calendars).
+The Git tag `lab-2026-12-17` preserves the pre-cleanup main branch, including the archived studies, tools and route data. Inspect it with `git ls-tree -r --name-only lab-2026-12-17`.
