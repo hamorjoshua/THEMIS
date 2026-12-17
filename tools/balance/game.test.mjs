@@ -95,3 +95,26 @@ test('the previous winning script is a losing regression case',()=>{
   const v=g.verdict(play('L3 L1 R3 T1 T2 L3 L3 L3 L2 R2 R3 R3'.split(' ')));
   assert.deepEqual(v,{win:false,coverage:61,authority:6,worst:5});
 });
+
+test('two sluice drafts can leave identical water but a different order to inherit',()=>{
+  const [a,b]=['T1','T2'].map(m=>{
+    const log=[];
+    g.step(g.initial(z),m,1,z,x=>log.push(x));
+    return log[0];
+  });
+  assert.deepEqual(a.before.p,b.before.p);
+  assert.equal(a.before.reserve,b.before.reserve);
+  assert.deepEqual([a.before.ceiling,b.before.ceiling,a.action,b.action],[1,2,'T1','R1']);
+});
+test('late surges preserve total water in each ward and allow different peak sizes',()=>{
+  const sizes=new Set(),queues=new Set();
+  for(let i=0;i<100;i++){
+    const {queue,extra}=g.scenario(i);
+    assert.deepEqual([g.initial(g.scenario(i)).old,g.initial(g.scenario(i)).recent],queue);
+    queues.add(queue.join(' '));
+    sizes.add(extra[8].length);
+    for(const t of [8,10])assert.deepEqual(extra[t].concat(extra[t+1]).sort(),[0,1,2,3,4,5]);
+  }
+  assert.equal(queues.size,9);
+  assert.equal(sizes.size,3);
+});

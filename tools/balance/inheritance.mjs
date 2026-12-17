@@ -1,10 +1,12 @@
 // Diagnostic only. Hold the initial ceiling, roster, targets, pressure and calendar family fixed.
 import {initial,scenario,orders,step,verdict} from './game.mjs';
 const plan='L2 L3 R3 R2 R2 R3 R2 R2 R3 R2 R2 R3'.split(' ');
+import {split} from './portfolio.mjs';
 const comparisons=[];
+const {unseen}=split();
 for(const old of ['L1','R1','T1']) for(const recent of ['L1','R1','T1']) {
   let wins=0, illegal=0;
-  for(let seed=0;seed<72;seed++) {
+  for(const seed of unseen) {
     const z=scenario(seed);
     let s={...initial(z),old,recent};
     for(let i=0;i<plan.length;i++) {
@@ -14,6 +16,6 @@ for(const old of ['L1','R1','T1']) for(const recent of ['L1','R1','T1']) {
       if (i===plan.length-1 && verdict(s).win) wins++;
     }
   }
-  comparisons.push({old,recent,wins,illegal,losses:72-wins-illegal});
+  comparisons.push({old,recent,wins,illegal,losses:unseen.length-wins-illegal});
 }
-console.log(JSON.stringify({plan,comparisons},null,2));
+console.log(JSON.stringify({plan,calendars:unseen.length,comparisons},null,2));

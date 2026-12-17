@@ -96,6 +96,14 @@ One decree can run this sitting, in each rival’s sitting and later as standing
 
 ## First playtest
 
+### Watch a crew leave the roster
+
+When Central drafts one shift on a two-shift roster, return the spare crew to its ward pump. Leave one open line on North’s next duty sheet. Keep the shifts already promised to inherited orders attached to their paper. Only Central can recall a released crew, for one authority per additional shift. Show who would come off ward duty and the new authority balance before signing.
+
+Try Transfer 1 and Transfer 2 at the first sitting of seed zero. Both leave **6, 2, 0, 1, 3, 2** water and four reserve in Central’s wake. North goes on to write Transfer 1 in the first branch and Relief 1 in the second. The second shift also travels with the inherited order. Let the player inspect that separate effect. Ask them to name the available shifts and the verb South will inherit.
+
+For [blind forecasts](FORECAST.md), alternate cases with and without the [roster table](AID.md). Record water, verb and scope as separate answers.
+
 > With the next chair restricted to one, ask whether a broad order already in the queue still runs in full. Then ask which wards it serves.
 
 ### Before South signs
@@ -118,7 +126,7 @@ Resume a saved position with two decisions already in motion. Ask the player to 
 
 ### One place worth remembering
 
-Crown & Shire lets a particular reeve remember an injury. Trucks & Stuff lets a carrier’s performance in a different market change the patience of this one. In each game a place acquires a past. On return, show the name, the pressure and the earlier choice that produced it.
+On return to a ward, keep the author’s seal on the inherited order that changed its water level. Let the player trace that order back to the sitting in which it was written.
 
 ### One habit to carry between games
 

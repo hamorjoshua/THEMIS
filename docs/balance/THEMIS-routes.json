@@ -1,0 +1,295 @@
+{
+  "game": "THEMIS",
+  "rules": 3,
+  "targets": {
+    "lesson": 62,
+    "standard": 70,
+    "distinction": 72
+  },
+  "skipped": [
+    0,
+    4,
+    6,
+    7,
+    8,
+    16
+  ],
+  "proofs": [
+    {
+      "seed": 1,
+      "routes": [
+        {
+          "plan": "L3 L1 L3 R2 R2 R2 R2 R2 R2 R3 R2 L3",
+          "score": {
+            "win": true,
+            "coverage": 71,
+            "authority": 10,
+            "worst": 1
+          }
+        },
+        {
+          "plan": "L2 L3 R2 R2 R2 R2 R2 R2 R2 R3 R2 L3",
+          "score": {
+            "win": true,
+            "coverage": 70,
+            "authority": 10,
+            "worst": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "routes": [
+        {
+          "plan": "R3 L3 R2 L3 T2 R2 R2 R2 R3 R3 L3 R2",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 1
+          }
+        },
+        {
+          "plan": "R1 L3 L2 R1 R2 R1 L3 R1 L2 L3 L2 R3",
+          "score": {
+            "win": true,
+            "coverage": 70,
+            "authority": 9,
+            "worst": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "routes": [
+        {
+          "plan": "L3 R3 T1 R2 R3 R2 R3 R1 L2 L3 R2 R3",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 1
+          }
+        },
+        {
+          "plan": "L1 L3 R2 R2 R2 R2 L3 L3 L1 L3 L2 R2",
+          "score": {
+            "win": true,
+            "coverage": 70,
+            "authority": 10,
+            "worst": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "routes": [
+        {
+          "plan": "R1 L2 L3 R3 R2 R2 R2 R2 R3 L3 R2 R3",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 1
+          }
+        },
+        {
+          "plan": "R3 R1 R3 R2 R2 L3 R3 R1 L3 L2 R3 R1",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "routes": [
+        {
+          "plan": "L3 L2 R1 R2 R2 R2 L3 R3 R2 R2 L3 L3",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 1
+          }
+        },
+        {
+          "plan": "L1 L3 R2 R2 R2 R2 L3 R3 R2 R3 R1 L2",
+          "score": {
+            "win": true,
+            "coverage": 70,
+            "authority": 10,
+            "worst": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "routes": [
+        {
+          "plan": "R3 L1 L1 R2 R2 R2 L3 R3 R2 R2 R3 L3",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 1
+          }
+        },
+        {
+          "plan": "L3 L2 R1 R2 R2 R2 R2 R2 R3 R3 R3 L3",
+          "score": {
+            "win": true,
+            "coverage": 71,
+            "authority": 10,
+            "worst": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "routes": [
+        {
+          "plan": "R2 L3 R2 R3 R2 R2 L2 L3 R3 R1 L3 R1",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 0
+          }
+        },
+        {
+          "plan": "L3 L2 R1 R2 R2 R2 L2 L3 R3 R1 L3 R1",
+          "score": {
+            "win": true,
+            "coverage": 70,
+            "authority": 10,
+            "worst": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "routes": [
+        {
+          "plan": "L3 R3 R2 R2 R2 R2 R2 L3 L3 L3 R3 R2",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 0
+          }
+        },
+        {
+          "plan": "L2 L3 R2 R2 R2 R2 R2 R2 R3 L3 R3 R2",
+          "score": {
+            "win": true,
+            "coverage": 70,
+            "authority": 10,
+            "worst": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "routes": [
+        {
+          "plan": "L2 L3 R2 R2 R2 R2 R2 L3 L3 L3 L3 L2",
+          "score": {
+            "win": true,
+            "coverage": 70,
+            "authority": 10,
+            "worst": 1
+          }
+        },
+        {
+          "plan": "L3 L1 R2 R3 L2 R2 R3 R2 R3 L3 L3 T2",
+          "score": {
+            "win": true,
+            "coverage": 70,
+            "authority": 10,
+            "worst": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "routes": [
+        {
+          "plan": "L3 L2 R1 R2 R2 R2 R2 R3 R2 L2 L3 L3",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 0
+          }
+        },
+        {
+          "plan": "R3 L2 R2 L3 R3 T1 R2 R3 L3 R1 L3 T2",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "routes": [
+        {
+          "plan": "L3 L2 R1 R2 R2 R2 R2 R3 R2 L2 L3 L3",
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 0
+          }
+        },
+        {
+          "plan": "L2 L3 L1 R2 L3 T2 R2 R3 R2 L2 L3 L3",
+          "score": {
+            "win": true,
+            "coverage": 70,
+            "authority": 10,
+            "worst": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "routes": [
+        {
+          "plan": "R1 L3 L3 R3 R2 R2 R2 L3 R3 R3 R2 R1",
+          "score": {
+            "win": true,
+            "coverage": 71,
+            "authority": 10,
+            "worst": 1
+          }
+        },
+        {
+          "plan": "R3 L3 R3 R2 R2 R2 R2 R3 L1 L3 L2 R3",
+          "score": {
+            "win": true,
+            "coverage": 71,
+            "authority": 9,
+            "worst": 0
+          }
+        }
+      ]
+    }
+  ]
+}

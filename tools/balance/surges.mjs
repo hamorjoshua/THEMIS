@@ -1,5 +1,5 @@
 // Isolate geography. Keep 12 late surges, two per ward, in alternating triples.
-// The playable generator and thresholds remain unchanged.
+// This 720-case subset repeats the same two trios across both late pairs.
 import {scenario,orders,initial} from './game.mjs';
 import {search,replay} from './search.mjs';
 const script='L2 L3 R3 R2 R2 R3 R2 R2 R3 R2 R2 R3'.split(' ');

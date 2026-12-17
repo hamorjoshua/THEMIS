@@ -16,13 +16,21 @@ The player is responsible for the whole system's performance, including the sect
 
 ### Core scenario generation
 
-Seed zero preserves the reference campaign below. Rotate the extra arrivals independently across the three four-round stages. Preserve the number of affected sectors, home pairs, standing duration and opening queue. Identical arrival sets count once. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+Rotate the extra water independently in rounds 1–4 and 5–8. For rounds 9–10 choose any two, three or four wards to surge first. The rest surge in the second round. Draw a fresh split for rounds 11–12. Each ward receives two late surges, with 50 possible groups in each pair. Choose the two opening orders independently from L1, R1 and T1. The charter hires two shifts for the first sitting in every case.
+
+The generator has 810,000 candidate configurations under rules version 3. The tables and worked decisions below use seed zero. Show the realized board and calendar at setup. Save them with the seed, rules version and objective. Keep earlier saves on their original board and objective.
+
+**Provisional objectives, in coverage**
+
+Lesson 62 · Standard 70 · Distinction 72
+
+Standard is the default for balance tests. All other victory conditions apply at every level. Offer Distinction only when a replay on this board has earned it.
 
 ### Before building the interface
 
-Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+Use the 12 [verified playtest boards](scenarios.json). Each has [two winning lines](docs/balance/THEMIS-routes.json) with different opening orders and different positions at the first checkpoint. Additional seeds remain candidates until checked. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
 
-Before implementation of the planner, test whether players predict the inherited order as well as the home outcome. Use FORECAST.md first and reveal the explanation only after recording the prediction. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+Test the inherited verb and shift count separately from the home water total with [blind forecasts](FORECAST.md). Compare exact counts at all three targets before increasing the coverage requirement.
 
 ## 2. Position and cadence
 
@@ -36,7 +44,7 @@ A campaign lasts 12 rounds. Each round has three sittings, always U, V, W. One c
 
 Start just before round 1's arrivals. Pressure by sector in A–F order is `[2,0,1,2,0,1]`. Pressure is a nonnegative integer with no upper cap. The common reserve starts at 3 of 9. Authority is 10 of 10. Coverage starts at zero.
 
-The two inherited powers, oldest first, are `L1 R1`. The initial scope ceiling is 2. There is no standing power. Give these opening powers separate IDs and an origin of “initial”. Repeated powers always occupy separate places.
+On seed zero the two inherited powers, oldest first, are `L1 R1`. The initial scope ceiling is 2. There is no standing power. Give these opening powers separate IDs and an origin of “initial”. Repeated powers always occupy separate places.
 
 ### Scheduled pressure
 
@@ -48,11 +56,11 @@ At the beginning of round `r`, add one pressure to every sector. Then add three 
 | 5–8 | E, A | F, B | A, C | B, D |
 | 9–12 | C, E, A | D, F, B | E, A, C | F, B, D |
 
-The first four rounds isolate local crises. The next four create competing needs. In the final four each pair receives a surge at the same time. Show this calendar from the opening. The uncertainty comes from the player's future actions.
+The first four rounds isolate local crises. The next four create competing needs. On seed zero each home pair has one ward surging in each of the final four rounds. Show this calendar from the opening. The uncertainty comes from the player's future actions.
 
 ## 3. What a decision contains
 
-Choose one verb and a scope of 1, 2 or 3. In the flood setting this is the duty roster. Each shift authorizes one attempt, and the size of this roster limits the next chair’s new order. Scope is the number of repetitions each time this power runs. Choose the targets afresh on every repetition. The next body's ceiling is exactly the scope just chosen, even if the action achieved nothing.
+Choose one verb and a scope of 1, 2 or 3. In the flood setting this is the duty roster. Each shift authorizes one attempt. Any crew left off the roster returns to its ward pump. The next chair can assign only the crews still on the roster to its new order. Scope is the number of repetitions each time this power runs. Choose the targets afresh on every repetition. The next body's ceiling is exactly the scope just chosen, even if the action achieved nothing.
 
 - A scope of **1** restricts the next body to a single repetition.
 - A scope of **2** permits either one or two repetitions.
@@ -114,7 +122,7 @@ After W, gain one coverage point per sector ending at pressure 0 or 1. Record se
 
 Lose one authority per sector ending at 5 or above. If every sector ends at 2 or below, gain one authority instead. Clamp within 0–10. Temporary overload inside a round does not trigger this penalty. Zero authority ends the campaign in failure. Preserve the final decisions in the record.
 
-At the end of round 12 succeed with **at least 62 of 72 coverage**, **at least 5 authority** and **no sector above 2**. Show each unmet condition. Rank successful runs by higher coverage, then higher authority, then greater reserve. Keep ties. The final standing power and queued obligations remain visible in the closing report.
+At the end of round 12 succeed with **at least 70 of 72 coverage on Standard**, **at least 5 authority** and **no sector above 2**. Show each unmet condition. Rank successful runs by higher coverage, then higher authority, then greater reserve. Keep ties. The final standing power and queued obligations remain visible in the closing report.
 
 ## 8. A worked comparison
 
@@ -160,7 +168,7 @@ Save round, pressure vector, reserve, authority, cumulative and per-sector cover
 3. Build the phone planner and inherited-action trace. Verify that previewing every candidate in reverse order changes neither the result nor the log.
 4. Compare fixed decisions, greedy immediate relief, maximizing one-round coverage and a planner looking two rounds ahead. Measure how often the preferred decision changes after the replies, the sector distribution of coverage and the fraction of authority spent on overrides.
 
-**Replayability check.** One fixed plan wins all 72 current calendars. Varying the opening pair alone still allows 600 wins in 648 trials. Treat this catalog as a test set. Varying the final surge groups defeats that plan on 168 of 720 calendars, all solvable. Before releasing scenarios, run a new fixed-plan search against those groups and compare winning openings. Keep the two-rotation standing term and current targets fixed for that test. See [the measurements](BALANCE.md).
+**Replayability check.** On the wider generator the previous plan wins 117 of 480 evaluation boards at Standard. A newly tuned plan wins 195. Keep searching for a routine that survives different late surges. [Exact counts](docs/balance/THEMIS-exact.json) show why perfect coverage cannot be required everywhere.
 
 ### Longer campaign experiment
 

@@ -3,43 +3,47 @@
   "policy": "Home flooding and total water, then roster length and chair habit",
   "sample": "Seeds 5 to 20. One uniform legal player rollout per seed.",
   "all": {
-    "moves": 236,
-    "actionMatch": 199,
-    "sameImmediateResult": 199,
-    "sameScalar": 236,
+    "moves": 240,
+    "actionMatch": 205,
+    "sameImmediateResult": 205,
+    "sameScalar": 240,
+    "verbMismatch": 8,
+    "scopeOnlyMismatch": 27,
     "differentWithSameImmediateResult": 0,
     "decisiveRule": [
       {
         "label": "home flooding",
-        "count": 20
+        "count": 19
       },
       {
         "label": "home water",
-        "count": 84
+        "count": 87
       },
       {
         "label": "city flooding",
-        "count": 6
+        "count": 4
       },
       {
         "label": "chair objective",
-        "count": 35
+        "count": 45
       },
       {
         "label": "short roster",
-        "count": 25
+        "count": 31
       },
       {
         "label": "habit",
-        "count": 66
+        "count": 54
       }
     ]
   },
   "V": {
-    "moves": 118,
-    "actionMatch": 90,
-    "sameImmediateResult": 90,
-    "sameScalar": 118,
+    "moves": 120,
+    "actionMatch": 95,
+    "sameImmediateResult": 95,
+    "sameScalar": 120,
+    "verbMismatch": 8,
+    "scopeOnlyMismatch": 17,
     "differentWithSameImmediateResult": 0,
     "decisiveRule": [
       {
@@ -48,56 +52,58 @@
       },
       {
         "label": "home water",
-        "count": 48
+        "count": 46
       },
       {
         "label": "city flooding",
-        "count": 2
+        "count": 3
       },
       {
         "label": "chair objective",
-        "count": 22
+        "count": 28
       },
       {
         "label": "short roster",
-        "count": 21
+        "count": 23
       },
       {
         "label": "habit",
-        "count": 15
+        "count": 10
       }
     ]
   },
   "W": {
-    "moves": 118,
-    "actionMatch": 109,
-    "sameImmediateResult": 109,
-    "sameScalar": 118,
+    "moves": 120,
+    "actionMatch": 110,
+    "sameImmediateResult": 110,
+    "sameScalar": 120,
+    "verbMismatch": 0,
+    "scopeOnlyMismatch": 10,
     "differentWithSameImmediateResult": 0,
     "decisiveRule": [
       {
         "label": "home flooding",
-        "count": 10
+        "count": 9
       },
       {
         "label": "home water",
-        "count": 36
+        "count": 41
       },
       {
         "label": "city flooding",
-        "count": 4
+        "count": 1
       },
       {
         "label": "chair objective",
-        "count": 13
+        "count": 17
       },
       {
         "label": "short roster",
-        "count": 4
+        "count": 8
       },
       {
         "label": "habit",
-        "count": 51
+        "count": 44
       }
     ]
   }
