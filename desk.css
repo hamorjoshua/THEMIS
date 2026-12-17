@@ -87,21 +87,16 @@ main { background:#c8b68d }
 #resources { border-block:3px double #bd9858; background:#184343 }
 #city { position:relative; width:100%; aspect-ratio:1.24; background:#679c97 url(city.webp) center/100% 100%; min-height:268px }
 #city svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
-.ward {
-  position:absolute; height:22%; width:26%; color:#fff; background:#193633;
-  border:3px ridge #c69c5f; box-shadow:0 3px 4px #26160bb0;
-}
-.ward b { position:absolute; left:0; right:0; top:6%; text-align:center; font:700 clamp(16px,4.5vw,23px) var(--text); z-index:1; text-shadow:0 1px 3px black }
+.ward { position:absolute; color:#fff }
+.ward b { position:absolute; text-align:center; z-index:1; text-shadow:0 1px 3px black }
 .ward.low b { color:#a5ffda }
-.ward.danger { border-color:#ff6a23 }
 .ward.danger b { color:#ffbf8c }
-.wall { position:absolute; inset:0; background:repeating-linear-gradient(0deg,#0b2227 0 2%,transparent 2% 18%) }
-.wall i,.wall em,.wall:after { position:absolute; left:0; bottom:0; width:100% }
-.wall i { background:linear-gradient(#3acfdc,#006286); border-top:1px solid #92feff }
-.wall:after { content:''; bottom:50%; border-top:2px dashed #fc734b }
-.wall em { left:auto; right:0; width:18%; border-top:3px solid #fff4ad }
+.wall { position:absolute }
+.wall i,.wall em,.wall:after { position:absolute; bottom:0; width:100% }
+.wall i { left:0; border-top:1px solid #92feff }
+.wall:after { content:''; bottom:50% }
 .chair { position:absolute; left:39%; width:22%; height:30%; text-align:center }
-.chair i,.chair em,#verb button:before,.extra:before,.envelope,.spike {
+.chair i,.chair em,#verb button:before,.extra:before {
   background:url(office.webp) 0 100%/300% 300% no-repeat; display:inline-block;
 }
 .chair i { height:82%; aspect-ratio:1 }
@@ -152,9 +147,7 @@ details,#trial,#rematch,#finish { background:var(--paper) }
 .current { font-weight:bold; color:var(--accent) }
 td.low { color:#07534f; background:#acded6 }
 td.danger { color:#7b240f; background:#fcc8a3 }
-.hit { display:block; border-radius:4px; padding:4px; background:white; color:#7d2313 }
-.envelope,.spike { width:52px; height:52px; background-position:50% 0 }
-.spike { background-position:100% 0 }
+.spike { display:block; width:52px; height:52px }
 @media(max-width:365px) {
   .stats b { display:block; font-size:14px }
   .queue small { font-size:10px }
@@ -184,3 +177,45 @@ td.danger { color:#7b240f; background:#fcc8a3 }
 #reading { color:#ffe1ad }
 #alternative { background:#5a6f7714; border-left:3px solid #7c8d8f; padding:5px; text-align:left }
 @media(min-width:880px) { .desk:has(#last:not([hidden])) .clipboard { margin-bottom:12px } }
+#intro .pace { display:block; font:700 16px var(--display); margin:0 auto 14px }
+#intro .pace select { color:var(--night); background:var(--paper); margin-left:6px; width:auto; padding:4px 10px }
+#skip { bottom:12px }
+.flying { line-height:1 }
+.route { color:var(--tint) }
+.route text { fill:currentColor; font:700 3.1px var(--display); paint-order:stroke; stroke:#fff7de; stroke-width:1.2px }
+.playing .wall i { transition:height 65ms linear }
+.playing .wall em { display:none }
+.playing .chair.open em { background-position:50% 0 }
+.drawer,.baton { position:absolute }
+.retired { padding:3px; background:#ffe8bb; color:#6b3814 }
+/* Brass staff and reading plate sit on opposite banks. */
+.ward { width:12%; height:28%; background:url(pieces/gauge.webp) center/100% 100% no-repeat; filter:drop-shadow(1px 3px 3px #2229) }
+.ward b { width:max-content; top:39%; left:auto; right:80%; padding:3px 5px; background:#133435; border:1px solid #f4cb78; border-radius:3px; font:700 clamp(12px,3.6vw,18px) var(--display) }
+.ward:nth-child(even) b { left:80%; right:auto }
+.ward .wall { inset:16% 34% 14% 32%; overflow:visible; background:none }
+.ward .wall:after { z-index:3; left:-35%; width:170%; border:0; border-top:2px solid #ff532b; box-shadow:0 1px #532717 }
+.ward .wall i { opacity:.9; background:linear-gradient(90deg,#006dad,#63e8ed,#017597) }
+.ward .wall em { width:120%; right:-10%; transform:translateY(-1px); border:2px dotted #fff7b9; z-index:2; filter:drop-shadow(0 1px 1px #132937) }
+.ward.danger b { border-color:#ff7145; background:#702914 }
+.drawer,.baton,.spike,.chair.open em { border:0; background:transparent center/contain no-repeat }
+.drawer { background-image:url(pieces/archive.webp); width:11%; height:12%; bottom:1%; right:1% }
+.spike { background-image:url(pieces/spike.webp) }
+.chair.open em { background-image:url(pieces/envelope.webp); transform:rotate(5deg) }
+.baton { color:white; background-image:url(pieces/baton.webp); font:bold 16px/1 var(--text); text-shadow:0 1px 2px #091d22,1px 1px 3px #081d19,-1px -1px #182126; top:5%; right:56%; width:10%; height:14%; display:grid; place-items:center }
+.flying .baton { display:grid; width:44px; height:44px }
+#city.playing .baton,#city.playing .wall em { display:none }
+.plain .ward { background:#103c41; border:2px solid #f4ca85; width:9%; border-radius:12px }
+.plain .ward .wall { inset:10% 20% }
+.plain .drawer,.plain .baton,.plain .spike { background:#865632; border:2px solid #eab56f }
+.queue button { position:relative }
+#inherited .carbon { position:absolute; top:-7px; right:3%; width:32px; height:34px; background:#c2d7c7 url(office.webp) 0 50%/300% 300%; border:1px dashed #244f54; transform:rotate(14deg); opacity:.43; filter:grayscale(.6); pointer-events:none }
+#inherited .carbon.relief { background-position:50% 50% }
+.queue button:last-child { box-shadow:4px -4px 0 #b4c3af,7px -7px 0 #637c71 }
+#inherited { padding-top:10px }
+#cost { font:700 15px var(--display); color:var(--accent); margin:0 4px }
+#sign { font-size:clamp(16px,4.9vw,21px); padding-inline:4px }
+@media(max-width:480px) { #inherited .carbon { width:22px; height:23px; right:-3px } }
+#reading { min-height:34px }
+#city .route text { font-size:3.5px }
+#city.playing .route text { font-size:4.2px }
+#city .ward b { font-variant-numeric:tabular-nums }
