@@ -1,6 +1,6 @@
 {
   "game": "THEMIS",
-  "version": 3,
+  "version": 4,
   "size": 810000,
   "targets": {
     "lesson": 62,
@@ -12,8 +12,8 @@
     {
       "plan": [
         "L3",
-        "T2",
-        "T1",
+        "L2",
+        "R1",
         "R2",
         "L3",
         "R3",
@@ -27,21 +27,93 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 81,
-          "illegal": 41,
-          "losses": 358
+          "wins": 78,
+          "illegal": 37,
+          "losses": 365
         },
         "standard": {
           "total": 480,
-          "wins": 22,
-          "illegal": 41,
-          "losses": 417
+          "wins": 33,
+          "illegal": 37,
+          "losses": 410
         },
         "distinction": {
           "total": 480,
-          "wins": 12,
-          "illegal": 41,
-          "losses": 427
+          "wins": 11,
+          "illegal": 37,
+          "losses": 432
+        }
+      }
+    },
+    {
+      "plan": [
+        "L2",
+        "L3",
+        "R2",
+        "R2",
+        "R2",
+        "R2",
+        "L3",
+        "R3",
+        "R2",
+        "R2",
+        "L3",
+        "L3"
+      ],
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 61,
+          "illegal": 45,
+          "losses": 374
+        },
+        "standard": {
+          "total": 480,
+          "wins": 14,
+          "illegal": 45,
+          "losses": 421
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 7,
+          "illegal": 45,
+          "losses": 428
+        }
+      }
+    },
+    {
+      "plan": [
+        "L1",
+        "L3",
+        "R3",
+        "R2",
+        "R2",
+        "R3",
+        "R2",
+        "R2",
+        "R3",
+        "R2",
+        "R2",
+        "R3"
+      ],
+      "byTarget": {
+        "lesson": {
+          "total": 480,
+          "wins": 80,
+          "illegal": 51,
+          "losses": 349
+        },
+        "standard": {
+          "total": 480,
+          "wins": 42,
+          "illegal": 51,
+          "losses": 387
+        },
+        "distinction": {
+          "total": 480,
+          "wins": 4,
+          "illegal": 51,
+          "losses": 425
         }
       }
     },
@@ -63,21 +135,21 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 302,
+          "wins": 298,
           "illegal": 26,
-          "losses": 152
+          "losses": 156
         },
         "standard": {
           "total": 480,
-          "wins": 117,
+          "wins": 103,
           "illegal": 26,
-          "losses": 337
+          "losses": 351
         },
         "distinction": {
           "total": 480,
-          "wins": 0,
+          "wins": 37,
           "illegal": 26,
-          "losses": 454
+          "losses": 417
         }
       }
     },
@@ -99,21 +171,21 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 296,
-          "illegal": 24,
-          "losses": 160
+          "wins": 278,
+          "illegal": 21,
+          "losses": 181
         },
         "standard": {
           "total": 480,
-          "wins": 202,
-          "illegal": 24,
-          "losses": 254
+          "wins": 124,
+          "illegal": 21,
+          "losses": 335
         },
         "distinction": {
           "total": 480,
-          "wins": 137,
-          "illegal": 24,
-          "losses": 319
+          "wins": 74,
+          "illegal": 21,
+          "losses": 385
         }
       }
     },
@@ -135,21 +207,21 @@
       "byTarget": {
         "lesson": {
           "total": 480,
-          "wins": 349,
+          "wins": 339,
           "illegal": 0,
-          "losses": 131
+          "losses": 141
         },
         "standard": {
           "total": 480,
-          "wins": 67,
+          "wins": 72,
           "illegal": 0,
-          "losses": 413
+          "losses": 408
         },
         "distinction": {
           "total": 480,
-          "wins": 0,
+          "wins": 32,
           "illegal": 0,
-          "losses": 480
+          "losses": 448
         }
       }
     }

@@ -17,12 +17,12 @@ Each row shows the effect after the standing duty, inherited orders and possible
 
 | New order | Water A–F | Reserve | Next roster |
 |---|---|---|---|
-| L1 | 5 · 4 · 4 · 3 · 2 · 2 | 2 | 1 |
-| L2 | 5 · 4 · 4 · 4 · 2 · 2 | 4 | 2 |
-| R1 | 5 · 4 · 3 · 3 · 2 · 2 | 0 | 1 |
-| R2 | 5 · 4 · 3 · 3 · 2 · 2 | 0 | 2 |
-| T1 | 5 · 4 · 3 · 3 · 2 · 2 | 0 | 1 |
-| T2 | 5 · 4 · 3 · 3 · 2 · 2 | 0 | 2 |
+| L1 | 3 · 2 · 3 · 2 · 0 · 1 | 8 | 1 |
+| L2 | 3 · 3 · 3 · 2 · 0 · 1 | 9 | 2 |
+| R1 | 2 · 2 · 3 · 2 · 0 · 0 | 5 | 1 |
+| R2 | 2 · 2 · 1 · 2 · 0 · 0 | 4 | 2 |
+| T1 | 2 · 2 · 3 · 2 · 0 · 1 | 6 | 1 |
+| T2 | 2 · 2 · 3 · 2 · 0 · 1 | 6 | 2 |
 
 ## Case 3 · V
 
@@ -47,12 +47,12 @@ Each row shows the effect after the standing duty, inherited orders and possible
 
 | New order | Water A–F | Reserve | Next roster |
 |---|---|---|---|
-| L1 | 1 · 3 · 2 · 1 · 3 · 2 | 2 | 1 |
-| L2 | 1 · 3 · 2 · 2 · 3 · 2 | 4 | 2 |
-| L3 | 1 · 3 · 3 · 2 · 3 · 2 | 6 | 3 |
-| R1 | 1 · 3 · 2 · 0 · 3 · 2 | 0 | 1 |
-| R2 | 1 · 3 · 2 · 0 · 3 · 2 | 0 | 2 |
-| R3 | 1 · 3 · 2 · 0 · 3 · 2 | 0 | 3 |
+| L1 | 1 · 1 · 3 · 2 · 3 · 2 | 2 | 1 |
+| L2 | 1 · 1 · 3 · 3 · 3 · 2 | 4 | 2 |
+| L3 | 1 · 1 · 3 · 3 · 3 · 3 | 6 | 3 |
+| R1 | 1 · 1 · 2 · 2 · 3 · 2 | 0 | 1 |
+| R2 | 1 · 1 · 2 · 2 · 3 · 2 | 0 | 2 |
+| R3 | 1 · 1 · 2 · 2 · 3 · 2 | 0 | 3 |
 | T1 | 1 · 1 · 2 · 2 · 3 · 2 | 0 | 1 |
 | T2 | 1 · 1 · 2 · 2 · 3 · 2 | 0 | 2 |
 | T3 | 1 · 1 · 2 · 2 · 3 · 2 | 0 | 3 |
@@ -69,9 +69,9 @@ Each row shows the effect after the standing duty, inherited orders and possible
 
 | New order | Water A–F | Reserve | Next roster |
 |---|---|---|---|
-| L1 | 2 · 3 · 4 · 5 · 4 · 4 | 9 | 1 |
-| R1 | 2 · 1 · 4 · 5 · 4 · 4 | 8 | 1 |
-| T1 | 2 · 3 · 4 · 5 · 4 · 4 | 9 | 1 |
+| L1 | 1 · 3 · 4 · 5 · 4 · 4 | 9 | 1 |
+| R1 | 1 · 1 · 4 · 5 · 4 · 4 | 8 | 1 |
+| T1 | 1 · 3 · 4 · 5 · 4 · 4 | 9 | 1 |
 
 ## Case 8 · W
 
@@ -85,9 +85,9 @@ Each row shows the effect after the standing duty, inherited orders and possible
 
 | New order | Water A–F | Reserve | Next roster |
 |---|---|---|---|
-| L1 | 6 · 6 · 5 · 5 · 5 · 4 | 2 | 1 |
-| R1 | 6 · 6 · 4 · 5 · 5 · 4 | 0 | 1 |
-| T1 | 4 · 6 · 6 · 5 · 5 · 4 | 0 | 1 |
+| L1 | 6 · 5 · 5 · 5 · 5 · 4 | 2 | 1 |
+| R1 | 6 · 5 · 5 · 4 · 5 · 4 | 0 | 1 |
+| T1 | 4 · 5 · 5 · 6 · 5 · 4 | 0 | 1 |
 
 ## Case 10 · W
 

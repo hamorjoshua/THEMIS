@@ -1,6 +1,6 @@
 {
   "game": "THEMIS",
-  "version": 3,
+  "version": 4,
   "targets": {
     "lesson": 62,
     "standard": 70,
@@ -17,8 +17,8 @@
     {
       "plan": [
         "L3",
-        "T2",
-        "T1",
+        "L2",
+        "R1",
         "R2",
         "L3",
         "R3",
@@ -37,16 +37,16 @@
       },
       "sensitivity": {
         "tested": 90,
-        "wins": 30,
-        "failed": 53,
-        "illegalLater": 7,
+        "wins": 32,
+        "failed": 55,
+        "illegalLater": 3,
         "byTurn": [
           {
             "t": 1,
             "tested": 8,
             "wins": 0,
-            "failed": 3,
-            "illegalLater": 5
+            "failed": 7,
+            "illegalLater": 1
           },
           {
             "t": 2,
@@ -57,17 +57,17 @@
           },
           {
             "t": 3,
-            "tested": 6,
-            "wins": 4,
-            "failed": 2,
-            "illegalLater": 0
+            "tested": 7,
+            "wins": 5,
+            "failed": 1,
+            "illegalLater": 1
           },
           {
             "t": 4,
-            "tested": 8,
-            "wins": 4,
-            "failed": 3,
-            "illegalLater": 1
+            "tested": 7,
+            "wins": 5,
+            "failed": 2,
+            "illegalLater": 0
           },
           {
             "t": 5,
@@ -185,29 +185,31 @@
         ],
         "queue": [
           "L1",
-          "R1"
+          "R2"
         ]
       },
       "retry": null,
       "transitions": 4410,
-      "found": 155,
-      "structuralPlans": 155,
+      "found": 168,
+      "structuralPlans": 168,
       "tiers": {
-        "lesson": 256,
-        "standard": 155,
-        "distinction": 87
+        "lesson": 273,
+        "standard": 168,
+        "distinction": 91
       },
-      "terminalStates": 123,
-      "checkpointStates": 1,
+      "terminalStates": 135,
+      "checkpointStates": 3,
       "firstOrders": [
+        "L1",
+        "L2",
         "L3"
       ],
       "examples": [
         {
           "plan": [
             "L3",
-            "T2",
-            "T1",
+            "L2",
+            "R1",
             "R2",
             "L3",
             "R3",
@@ -224,6 +226,50 @@
             "authority": 10,
             "worst": 0
           }
+        },
+        {
+          "plan": [
+            "L2",
+            "L3",
+            "R2",
+            "R2",
+            "R2",
+            "R2",
+            "L3",
+            "R3",
+            "R2",
+            "R2",
+            "L3",
+            "L3"
+          ],
+          "score": {
+            "win": true,
+            "coverage": 72,
+            "authority": 10,
+            "worst": 1
+          }
+        },
+        {
+          "plan": [
+            "L1",
+            "L3",
+            "R3",
+            "R2",
+            "R2",
+            "R3",
+            "R2",
+            "R2",
+            "R3",
+            "R2",
+            "R2",
+            "R3"
+          ],
+          "score": {
+            "win": true,
+            "coverage": 71,
+            "authority": 9,
+            "worst": 1
+          }
         }
       ],
       "referenceResults": [
@@ -234,7 +280,7 @@
           "worst": 0
         }
       ],
-      "label": "review"
+      "label": "candidate"
     },
     {
       "seed": 1,
@@ -291,19 +337,19 @@
         ],
         "queue": [
           "L1",
-          "T1"
+          "T2"
         ]
       },
       "retry": null,
       "transitions": 4410,
-      "found": 112,
-      "structuralPlans": 112,
+      "found": 143,
+      "structuralPlans": 143,
       "tiers": {
-        "lesson": 268,
-        "standard": 112,
-        "distinction": 0
+        "lesson": 265,
+        "standard": 143,
+        "distinction": 72
       },
-      "terminalStates": 73,
+      "terminalStates": 99,
       "checkpointStates": 3,
       "firstOrders": [
         "L2",
@@ -313,9 +359,9 @@
       "examples": [
         {
           "plan": [
-            "L3",
-            "L1",
-            "L3",
+            "R3",
+            "T3",
+            "R2",
             "R2",
             "R2",
             "R2",
@@ -328,21 +374,21 @@
           ],
           "score": {
             "win": true,
-            "coverage": 71,
+            "coverage": 72,
             "authority": 9,
             "worst": 0
           }
         },
         {
           "plan": [
-            "R3",
-            "R3",
+            "L3",
+            "L1",
+            "R2",
+            "R1",
             "R2",
             "R2",
-            "R2",
-            "R2",
-            "R2",
-            "R2",
+            "L3",
+            "T2",
             "R2",
             "R3",
             "R2",
@@ -350,7 +396,7 @@
           ],
           "score": {
             "win": true,
-            "coverage": 70,
+            "coverage": 71,
             "authority": 10,
             "worst": 1
           }
@@ -359,15 +405,15 @@
           "plan": [
             "L2",
             "L3",
+            "R3",
             "R2",
             "R2",
-            "R1",
-            "L2",
-            "L2",
-            "L3",
-            "L2",
+            "R3",
+            "R2",
+            "R2",
             "R3",
             "R1",
+            "L2",
             "L3"
           ],
           "score": {
@@ -380,8 +426,10 @@
       ],
       "referenceResults": [
         {
-          "win": false,
-          "failed": 12
+          "win": true,
+          "coverage": 70,
+          "authority": 7,
+          "worst": 1
         }
       ],
       "label": "candidate"
@@ -441,22 +489,21 @@
         ],
         "queue": [
           "L1",
-          "L1"
+          "L2"
         ]
       },
       "retry": null,
       "transitions": 4410,
-      "found": 128,
-      "structuralPlans": 128,
+      "found": 135,
+      "structuralPlans": 135,
       "tiers": {
-        "lesson": 265,
-        "standard": 128,
-        "distinction": 71
+        "lesson": 273,
+        "standard": 135,
+        "distinction": 74
       },
-      "terminalStates": 97,
-      "checkpointStates": 3,
+      "terminalStates": 99,
+      "checkpointStates": 2,
       "firstOrders": [
-        "L3",
         "R1",
         "R3"
       ],
@@ -464,10 +511,10 @@
         {
           "plan": [
             "R3",
-            "L3",
+            "R3",
             "R2",
-            "L3",
-            "T2",
+            "R2",
+            "R2",
             "R2",
             "R2",
             "R2",
@@ -487,53 +534,29 @@
           "plan": [
             "R1",
             "L3",
-            "L1",
-            "R2",
-            "R2",
-            "R2",
-            "R2",
-            "R2",
-            "R2",
-            "R3",
             "L2",
-            "L2"
-          ],
-          "score": {
-            "win": true,
-            "coverage": 70,
-            "authority": 10,
-            "worst": 1
-          }
-        },
-        {
-          "plan": [
+            "R1",
+            "R2",
+            "R1",
             "L3",
-            "L3",
-            "L3",
-            "R2",
-            "R2",
-            "R3",
-            "R2",
-            "R2",
-            "R3",
             "R1",
             "L2",
-            "L3"
+            "L3",
+            "L2",
+            "R3"
           ],
           "score": {
             "win": true,
             "coverage": 70,
             "authority": 9,
-            "worst": 1
+            "worst": 0
           }
         }
       ],
       "referenceResults": [
         {
           "win": false,
-          "coverage": 53,
-          "authority": 6,
-          "worst": 2
+          "illegal": 11
         }
       ],
       "label": "candidate"
@@ -593,30 +616,30 @@
         ],
         "queue": [
           "R1",
-          "R1"
+          "R2"
         ]
       },
       "retry": null,
-      "transitions": 4401,
-      "found": 176,
-      "structuralPlans": 176,
+      "transitions": 4392,
+      "found": 175,
+      "structuralPlans": 175,
       "tiers": {
-        "lesson": 327,
-        "standard": 176,
-        "distinction": 88
+        "lesson": 318,
+        "standard": 175,
+        "distinction": 85
       },
-      "terminalStates": 118,
+      "terminalStates": 119,
       "checkpointStates": 2,
       "firstOrders": [
-        "L2",
+        "L1",
         "L3"
       ],
       "examples": [
         {
           "plan": [
             "L3",
-            "L2",
-            "R1",
+            "R3",
+            "R2",
             "R2",
             "R2",
             "R2",
@@ -636,22 +659,22 @@
         },
         {
           "plan": [
-            "L2",
-            "R2",
-            "L3",
-            "R3",
             "L1",
+            "L3",
+            "L3",
+            "R2",
+            "R3",
+            "R1",
+            "L2",
             "L2",
             "L3",
             "L2",
             "R2",
-            "L2",
-            "L3",
-            "L3"
+            "L2"
           ],
           "score": {
             "win": true,
-            "coverage": 72,
+            "coverage": 70,
             "authority": 10,
             "worst": 1
           }
@@ -720,19 +743,19 @@
         ],
         "queue": [
           "R1",
-          "T1"
+          "T2"
         ]
       },
       "retry": null,
       "transitions": 4410,
-      "found": 60,
-      "structuralPlans": 60,
+      "found": 42,
+      "structuralPlans": 42,
       "tiers": {
-        "lesson": 173,
-        "standard": 60,
+        "lesson": 170,
+        "standard": 42,
         "distinction": 0
       },
-      "terminalStates": 54,
+      "terminalStates": 37,
       "checkpointStates": 1,
       "firstOrders": [
         "L3"
@@ -741,7 +764,7 @@
         {
           "plan": [
             "L3",
-            "L2",
+            "R3",
             "R1",
             "R2",
             "R2",
@@ -755,7 +778,7 @@
           ],
           "score": {
             "win": true,
-            "coverage": 71,
+            "coverage": 70,
             "authority": 10,
             "worst": 0
           }
@@ -775,8 +798,8 @@
       "from": 0,
       "plan": [
         "L3",
-        "T2",
-        "T1",
+        "L2",
+        "R1",
         "R2",
         "L3",
         "R3",
@@ -788,15 +811,57 @@
         "R2"
       ],
       "wins": [
+        0,
+        1
+      ]
+    },
+    {
+      "from": 0,
+      "plan": [
+        "L2",
+        "L3",
+        "R2",
+        "R2",
+        "R2",
+        "R2",
+        "L3",
+        "R3",
+        "R2",
+        "R2",
+        "L3",
+        "L3"
+      ],
+      "wins": [
         0
+      ]
+    },
+    {
+      "from": 0,
+      "plan": [
+        "L1",
+        "L3",
+        "R3",
+        "R2",
+        "R2",
+        "R3",
+        "R2",
+        "R2",
+        "R3",
+        "R2",
+        "R2",
+        "R3"
+      ],
+      "wins": [
+        0,
+        3
       ]
     },
     {
       "from": 1,
       "plan": [
-        "L3",
-        "L1",
-        "L3",
+        "R3",
+        "T3",
+        "R2",
         "R2",
         "R2",
         "R2",
@@ -808,58 +873,59 @@
         "R3"
       ],
       "wins": [
+        1
+      ]
+    },
+    {
+      "from": 1,
+      "plan": [
+        "L3",
+        "L1",
+        "R2",
+        "R1",
+        "R2",
+        "R2",
+        "L3",
+        "T2",
+        "R2",
+        "R3",
+        "R2",
+        "L3"
+      ],
+      "wins": [
+        1
+      ]
+    },
+    {
+      "from": 1,
+      "plan": [
+        "L2",
+        "L3",
+        "R3",
+        "R2",
+        "R2",
+        "R3",
+        "R2",
+        "R2",
+        "R3",
+        "R1",
+        "L2",
+        "L3"
+      ],
+      "wins": [
+        0,
         1,
-        4
-      ]
-    },
-    {
-      "from": 1,
-      "plan": [
-        "R3",
-        "R3",
-        "R2",
-        "R2",
-        "R2",
-        "R2",
-        "R2",
-        "R2",
-        "R2",
-        "R3",
-        "R2",
-        "L3"
-      ],
-      "wins": [
-        1
-      ]
-    },
-    {
-      "from": 1,
-      "plan": [
-        "L2",
-        "L3",
-        "R2",
-        "R2",
-        "R1",
-        "L2",
-        "L2",
-        "L3",
-        "L2",
-        "R3",
-        "R1",
-        "L3"
-      ],
-      "wins": [
-        1
+        3
       ]
     },
     {
       "from": 2,
       "plan": [
         "R3",
-        "L3",
+        "R3",
         "R2",
-        "L3",
-        "T2",
+        "R2",
+        "R2",
         "R2",
         "R2",
         "R2",
@@ -877,36 +943,16 @@
       "plan": [
         "R1",
         "L3",
-        "L1",
-        "R2",
-        "R2",
-        "R2",
-        "R2",
-        "R2",
-        "R2",
-        "R3",
         "L2",
-        "L2"
-      ],
-      "wins": [
-        2
-      ]
-    },
-    {
-      "from": 2,
-      "plan": [
+        "R1",
+        "R2",
+        "R1",
         "L3",
-        "L3",
-        "L3",
-        "R2",
-        "R2",
-        "R3",
-        "R2",
-        "R2",
-        "R3",
         "R1",
         "L2",
-        "L3"
+        "L3",
+        "L2",
+        "R3"
       ],
       "wins": [
         2
@@ -916,8 +962,8 @@
       "from": 3,
       "plan": [
         "L3",
-        "L2",
-        "R1",
+        "R3",
+        "R2",
         "R2",
         "R2",
         "R2",
@@ -935,20 +981,21 @@
     {
       "from": 3,
       "plan": [
-        "L2",
-        "R2",
-        "L3",
-        "R3",
         "L1",
+        "L3",
+        "L3",
+        "R2",
+        "R3",
+        "R1",
+        "L2",
         "L2",
         "L3",
         "L2",
         "R2",
-        "L2",
-        "L3",
-        "L3"
+        "L2"
       ],
       "wins": [
+        0,
         3
       ]
     },
@@ -956,7 +1003,7 @@
       "from": 4,
       "plan": [
         "L3",
-        "L2",
+        "R3",
         "R1",
         "R2",
         "R2",
@@ -969,7 +1016,6 @@
         "R2"
       ],
       "wins": [
-        3,
         4
       ]
     }

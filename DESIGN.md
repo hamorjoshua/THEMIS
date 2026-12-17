@@ -16,9 +16,9 @@ The player is responsible for the whole system's performance, including the sect
 
 ### Core scenario generation
 
-Rotate the extra water independently in rounds 1–4 and 5–8. For rounds 9–10 choose any two, three or four wards to surge first. The rest surge in the second round. Draw a fresh split for rounds 11–12. Each ward receives two late surges, with 50 possible groups in each pair. Choose the two opening orders independently from L1, R1 and T1. The charter hires two shifts for the first sitting in every case.
+Rotate the extra water independently in rounds 1–4 and 5–8. For rounds 9–10 choose any two, three or four wards to surge first. The rest surge in the second round. Draw a fresh split for rounds 11–12. Each ward receives two late surges, with 50 possible groups in each pair. Choose the older order from L1, R1 and T1. Choose the newer one independently from R2, T2 and L2. The newer order supplies the first two shifts.
 
-The generator has 810,000 candidate configurations under rules version 3. The tables and worked decisions below use seed zero. Show the realized board and calendar at setup. Save them with the seed, rules version and objective. Keep earlier saves on their original board and objective.
+The generator has 810,000 candidate configurations under rules version 4. The tables and worked decisions below use seed zero. Show the realized board and calendar at setup. Save them with the seed, rules version and objective. Keep earlier saves on their original board and objective.
 
 **Provisional objectives, in coverage**
 
@@ -28,9 +28,11 @@ Standard is the default for balance tests. All other victory conditions apply at
 
 ### Before building the interface
 
-Use the 12 [verified playtest boards](scenarios.json). Each has [two winning lines](docs/balance/THEMIS-routes.json) with different opening orders and different positions at the first checkpoint. Additional seeds remain candidates until checked. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
+For a generated campaign use `deal(seed, proof)` from [the verified dealer](tools/balance/deal.mjs). Show the requested board only after a legal Standard win replays. On a search miss report the seed as unresolved. Never silently reroll. Keep the 12 [verified playtest boards](scenarios.json) as teaching fixtures. Each has [two winning lines](docs/balance/THEMIS-routes.json) with different opening orders and different positions at the first checkpoint. See [the audit](BALANCE.md) for coverage beyond those fixtures. Run `npm test`, `npm run balance` and the [scenario checks](BALANCE.md) after a rule change.
 
 Test the inherited verb and shift count separately from the home water total with [blind forecasts](FORECAST.md). Compare exact counts at all three targets before increasing the coverage requirement.
+
+**Reading a rival.** In the rival trial North may keep a full roster when the four higher priorities tie. South still takes the inherited shifts at face value. Score the inherited order and available crew count separately. Give one [blind case](rival.html) per player and keep the [key](READING.md) separate. The campaign keeps its usual public policy.
 
 ## 2. Position and cadence
 
@@ -44,7 +46,7 @@ A campaign lasts 12 rounds. Each round has three sittings, always U, V, W. One c
 
 Start just before round 1's arrivals. Pressure by sector in A–F order is `[2,0,1,2,0,1]`. Pressure is a nonnegative integer with no upper cap. The common reserve starts at 3 of 9. Authority is 10 of 10. Coverage starts at zero.
 
-On seed zero the two inherited powers, oldest first, are `L1 R1`. The initial scope ceiling is 2. There is no standing power. Give these opening powers separate IDs and an origin of “initial”. Repeated powers always occupy separate places.
+On seed zero the two inherited powers, oldest first, are `L1 R2`. The initial scope ceiling is 2. There is no standing power. Give these opening powers separate IDs and an origin of “initial”. Repeated powers always occupy separate places.
 
 ### Scheduled pressure
 
@@ -130,14 +132,14 @@ Round 1 begins after arrivals at `[6,1,2,3,1,2]` with 3 reserve. Compare two way
 
 | Opening | Body and new power | Pressure A–F | Reserve | Next queue |
 |---|---|---|---:|---|
-| Direct relief | U plays R2 | 6, 2, 0, 0, 1, 2 | 2 | R1 R2 |
+| Direct relief | U plays R2 | 4, 2, 0, 0, 1, 2 | 1 | R2 R2 |
 | | V plays T2 | 0, 0, 2, 2, 1, 2 | 0 | R2 T2 |
 | | W plays R1 | 2, 1, 2, 2, 0, 0 | 0 | T2 R1 |
-| Exceptional levy | U plays L3 | 6, 3, 2, 1, 3, 2 | 9 | R1 L3 |
-| | V plays R3 | 0, 1, 2, 2, 3, 2 | 6 | L3 R3 |
-| | W plays R3 | 0, 1, 0, 0, 0, 0 | 3 | R3 R3 |
+| Exceptional levy | U plays L3 | 6, 3, 0, 1, 3, 2 | 9 | R2 L3 |
+| | V plays R3 | 0, 0, 1, 1, 3, 2 | 6 | L3 R3 |
+| | W plays R1 | 0, 1, 1, 1, 0, 0 | 5 | R3 R1 |
 
-R2 clears U's home pair immediately. V exhausts the reserve. W chooses R1 on habit. Its new shift stalls, yet the next chair inherits R1. The system earns three coverage and carries a ceiling of 1. L3 costs one authority up front. It earns six coverage and recovers that authority at settlement. A standing levy with six uses remains. Both inherited relief powers will also enter the standing position in turn.
+R2 clears U's home pair immediately. V exhausts the reserve. W chooses R1 on habit. Its new shift stalls, yet the next chair inherits R1. The system earns three coverage and carries a ceiling of 1. L3 costs one authority up front. It earns six coverage and recovers that authority at settlement. A standing levy with six uses remains. Only V’s R3 will replace it. W’s R1 leaves a one-shift roster for Central.
 
 ### Full-campaign fixtures
 
@@ -145,11 +147,11 @@ Use one U decision per round, reading left to right. Automatic replies always us
 
 | Rounds | U decisions | Cumulative coverage | Closing authority | Reserve |
 |---|---|---:|---:|---:|
-| 1–4 | L3 T2 T1 R2 | 24 | 10 | 4 |
+| 1–4 | L3 L2 R1 R2 | 24 | 10 | 4 |
 | 5–8 | L3 R3 L3 L2 | 48 | 10 | 5 |
 | 9–12 | L3 R3 R3 R2 | 72 | 10 | 3 |
 
-This line ends with all pressure cleared, queue L2 R2, ceiling 2 and a standing R1 with three sittings left. Repeating L2 instead earns 60 coverage and misses the target. Repeating L3 earns 65 but finishes with only 4 authority. Repeating R2 reaches zero authority at the fourth settlement. These fixtures exercise distinct routes to failure. Keep solution sequences in developer tests.
+This line ends with all pressure cleared, queue L2 R2, ceiling 2 and a standing R1 with three sittings left. Repeating L2 instead earns 53 coverage and misses the target. Repeating L3 earns 65 but finishes with only 3 authority. Repeating R2 reaches zero authority at the fourth settlement. These fixtures exercise distinct routes to failure. Keep solution sequences in developer tests.
 
 ## 9. Portrait interaction and explanation
 
@@ -168,7 +170,7 @@ Save round, pressure vector, reserve, authority, cumulative and per-sector cover
 3. Build the phone planner and inherited-action trace. Verify that previewing every candidate in reverse order changes neither the result nor the log.
 4. Compare fixed decisions, greedy immediate relief, maximizing one-round coverage and a planner looking two rounds ahead. Measure how often the preferred decision changes after the replies, the sector distribution of coverage and the fraction of authority spent on overrides.
 
-**Replayability check.** On the wider generator the previous plan wins 117 of 480 evaluation boards at Standard. A newly tuned plan wins 195. Keep searching for a routine that survives different late surges. [Exact counts](docs/balance/THEMIS-exact.json) show why perfect coverage cannot be required everywhere.
+**Replayability check.** The selected plan won 103 of 480 held-out boards at Standard. [Exact counts](docs/balance/THEMIS-exact.json) still vary widely. Seed four has no perfect finish. Run `npm run cover` to rebuild and check a legal Standard route on every calendar.
 
 ### Longer campaign experiment
 

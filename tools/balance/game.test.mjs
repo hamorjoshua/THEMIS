@@ -37,14 +37,14 @@ test('search discovers a winning route on a generated board and reproduces it',(
 
 test('first settlement and inheritance',()=>{
   const a=play(['L3']),b=play(['R2']);
-  assert.deepEqual(a.p,[0,1,0,0,0,0]);
+  assert.deepEqual(a.p,[0,1,1,1,0,0]);
   assert.deepEqual([a.left,a.standing,a.authority,a.coverage],[6,'L1',10,6]);
   assert.deepEqual([b.p,b.reserve,b.coverage],[[2,1,2,2,0,0],0,3]);
-  assert.deepEqual([a.old,a.recent],['R3','R3']);
+  assert.deepEqual([a.old,a.recent],['R3','R1']);
 });
 test('fixed orders fail for different reasons and the reference covers all wards',()=>{
-  assert.equal(play(Array(12).fill('L2')).coverage,60);
-  assert.equal(play(Array(12).fill('L3')).authority,4);
+  assert.equal(play(Array(12).fill('L2')).coverage,53);
+  assert.equal(play(Array(12).fill('L3')).authority,3);
   assert.equal(replay(Array(12).fill('R2'),z).failed,4);
   assert.equal(play(g.references[0]).coverage,72);
 });
@@ -93,7 +93,7 @@ test('a narrow roster limits only the next new order',()=>{
 });
 test('the previous winning script is a losing regression case',()=>{
   const v=g.verdict(play('L3 L1 R3 T1 T2 L3 L3 L3 L2 R2 R3 R3'.split(' ')));
-  assert.deepEqual(v,{win:false,coverage:61,authority:6,worst:5});
+  assert.deepEqual(v,{win:false,coverage:60,authority:6,worst:5});
 });
 
 test('two sluice drafts can leave identical water but a different order to inherit',()=>{
@@ -104,7 +104,7 @@ test('two sluice drafts can leave identical water but a different order to inher
   });
   assert.deepEqual(a.before.p,b.before.p);
   assert.equal(a.before.reserve,b.before.reserve);
-  assert.deepEqual([a.before.ceiling,b.before.ceiling,a.action,b.action],[1,2,'T1','R1']);
+  assert.deepEqual([a.before.ceiling,b.before.ceiling,a.action,b.action],[1,2,'T1','L1']);
 });
 test('late surges preserve total water in each ward and allow different peak sizes',()=>{
   const sizes=new Set(),queues=new Set();

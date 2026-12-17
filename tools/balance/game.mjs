@@ -1,8 +1,8 @@
-export const rulesVersion=3, catalogSize=810000;
+export const rulesVersion=4, catalogSize=810000;
 export const targets=Object.freeze({"lesson":62,"standard":70,"distinction":72});
 // One decision resolves an entire round. Positions are stored just before arrivals.
 export const game = 'THEMIS', horizon = 12, checkpoint = 1;
-export const references = ['L3 T2 T1 R2 L3 R3 L3 L2 L3 R3 R3 R2'.split(' ')];
+export const references = ['L3 L2 R1 R2 L3 R3 L3 L2 L3 R3 R3 R2'.split(' ')];
 export const criteria = ['home flooding', 'home water', 'city flooding', 'chair objective', 'short roster', 'habit'];
 const habits = {0:'LRT', 2:'RLT'}; // North stockpiles. South pumps. Transfer is last for both.
 const verbs = ['L', 'R', 'T'];
@@ -28,15 +28,15 @@ export function scenario(seed) {
     const a=groups[Math.floor(id/divisor)%50].slice();
     extra.push(a,wards.filter(i=>!a.includes(i)));
   }
-  // Two pre-campaign writs. The charter provides two shifts at setup.
+  // The latest pre-campaign writ supplies the opening two-shift roster.
   const pair=(Math.floor(seed/90000)+clock)%9;
-  return {extra,queue:['LRT'[Math.floor(pair/3)]+'1','RTL'[pair%3]+'1']};
+  return {extra,queue:['LRT'[Math.floor(pair/3)]+'1','RTL'[pair%3]+'2']};
 }
 
 export function initial(z={}) {
-  const [old,recent]=z.queue??['L1','R1'];
+  const [old,recent]=z.queue??['L1','R2'];
   return {p:[2,0,1,2,0,1], reserve:3, old, recent,
-    standing:'', left:0, ceiling:2, authority:10, coverage:0, lost:false};
+    standing:'', left:0, ceiling:+recent[1], authority:10, coverage:0, lost:false};
 }
 export function orders(s) {
   return choices.filter(x => +x[1] - s.ceiling < s.authority);
@@ -92,7 +92,7 @@ function compare(a,b) {
   for (let i=0;i<a.length;i++) if (a[i]!==b[i]) return a[i]-b[i];
   return 0;
 }
-export function rival(s,actor,observe) {
+export function rival(s,actor,observe,staff=false) {
   const candidates = [];
   for (const action of choices) {
     if (+action[1] > s.ceiling) continue;
@@ -100,7 +100,7 @@ export function rival(s,actor,observe) {
     const p = after.p, a = p[2*actor], b = p[2*actor+1];
     const key = [+(a>=5) + +(b>=5),a+b,p.filter(x=>x>=5).length,
       actor===0 ? Math.max(0,3-after.reserve) : Math.max(...p),
-      +action[1],habits[actor].indexOf(action[0])];
+      (staff?-1:1)*+action[1],habits[actor].indexOf(action[0])];
     candidates.push({action,after,key});
   }
   candidates.sort((a,b)=>compare(a.key,b.key));
@@ -120,7 +120,7 @@ export function rival(s,actor,observe) {
 export function step(input,m,t,z,observe) {
   const s = {...input,p:input.p.map(v=>v+1)};
   for (const i of z.extra[t-1]) s.p[i]+=3;
-  const v = rival(sitting(s,1,m),0,observe);
+  const v = rival(sitting(s,1,m),0,observe,z.mandate==='staff');
   const w = rival(v,2,observe);
   const penalty = w.p.filter(x=>x>=5).length;
   w.authority = Math.max(0,Math.min(10,w.authority-penalty+ +(Math.max(...w.p)<=2)));
@@ -146,3 +146,5 @@ export const probes=[
   'L3 L2 R3 R2 R2 R3 R2 R2 R3 R2 R2 L3'.split(' '),
   'L2 L3 R3 R2 R2 R3 R2 R2 R3 R2 L3 R3'.split(' ')
 ];
+
+export {construct} from './strategy.mjs';
