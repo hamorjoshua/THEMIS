@@ -2,6 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as g from './game.mjs';
 import {replay,search} from './search.mjs';
+import {references} from './checks.mjs';
+import {forecast} from './forecast.mjs';
+import {measureCalendar} from './routes.mjs';
+import {match,comparePair} from './pair.mjs';
+import {readFileSync} from 'node:fs';
 const z=g.scenario(0);
 function play(plan,scenario=z) {
   let s=g.initial(scenario);
@@ -14,7 +19,7 @@ function play(plan,scenario=z) {
 }
 
 test('all reference solutions replay as wins',()=>{
-  for (const plan of g.references) assert(replay(plan,z).win);
+  for (const plan of references) assert(replay(plan,z).win);
 });
 test('distinct layouts and deterministic step without input mutation',()=>{
   const layouts=new Set();
@@ -35,23 +40,34 @@ test('search discovers a winning route on a generated board and reproduces it',(
   for (const ex of r.examples) assert.deepEqual(replay(ex.plan,board),ex.score);
 });
 
-test('first settlement and inheritance',()=>{
-  const a=play(['L3']),b=play(['R2']);
-  assert.deepEqual(a.p,[0,1,1,1,0,0]);
-  assert.deepEqual([a.left,a.standing,a.authority,a.coverage],[6,'L1',10,6]);
-  assert.deepEqual([b.p,b.reserve,b.coverage],[[2,1,2,2,0,0],0,3]);
-  assert.deepEqual([a.old,a.recent],['R3','R1']);
+test('only Central is previewed, followed by exactly two signed replies',()=>{
+  const s=g.initial(z);
+  assert.deepEqual(g.orders(s),['L1','L2','L3','R1','R2','R3']);
+  assert.throws(()=>g.sitting(s,1,'T1'));
+  assert.throws(()=>forecast(s,'T1',1,z));
+  const events=[], preview=forecast(s,'L3',1,z);
+  const next=g.step(s,'L3',1,z,r=>events.push(r));
+  assert.deepEqual(Object.keys(preview).sort(),['cost','next']);
+  assert.deepEqual(preview.next,events[0].before);
+  assert.equal(preview.cost,1);
+  assert.equal(preview.next.coverage,0);
+  assert.deepEqual(events.map(e=>e.actor),['V','W']);
+  assert(events.every(e=>e.legal.every(m=>/^[LR][123]$/.test(m))));
+  assert.equal(next.recent,events[1].action);
 });
-test('fixed orders fail for different reasons and the reference covers all wards',()=>{
-  assert.equal(play(Array(12).fill('L2')).coverage,53);
-  assert.equal(play(Array(12).fill('L3')).authority,3);
-  assert.equal(replay(Array(12).fill('R2'),z).failed,4);
-  assert.equal(play(g.references[0]).coverage,72);
+test('authority recovers only on a calm even close',()=>{
+  const s={...g.initial(z),p:[0,0,0,0,0,0],authority:7,reserve:9,old:'R2',recent:'R2'};
+  const calm={extra:[[],[]]};
+  const a=g.step(s,'R2',1,calm),b=g.step(s,'R2',2,calm);
+  assert.deepEqual(a.p,b.p);
+  assert.equal(a.authority,7);
+  assert.equal(b.authority,8);
+  const rough=g.step({...s,p:Array(6).fill(20)},'R2',2,calm);
+  assert.equal(rough.authority,1);
 });
-
 test('a last-place tie reflects the chair, even when both verbs would stall',()=>{
-  // Two inherited transfers do nothing. Requisition stalls at capacity. No water needs pumping.
-  const start={...g.initial(),p:[0,0,0,0,0,0],reserve:9,old:'T1',recent:'T1',ceiling:1};
+  // Levies stall at capacity. No water needs pumping.
+  const start={...g.initial(),p:[0,0,0,0,0,0],reserve:9,old:'L1',recent:'L1',ceiling:1};
   for (const [actor,winner] of [[0,'L1'],[2,'R1']]) {
     const seen=[];
     const after=g.rival(start,actor,e=>seen.push(e));
@@ -60,15 +76,6 @@ test('a last-place tie reflects the chair, even when both verbs would stall',()=
     assert.equal(after.recent,winner);
     assert.equal(after.reserve,9);
   }
-});
-test('North can relieve and South favors relief in the opening tie',()=>{
-  const start={...g.initial(),old:'T1',recent:'T1',ceiling:1};
-  const north={...start,p:[3,3,3,3,3,3],reserve:4};
-  assert.equal(g.rival(north,0).recent,'R1');
-  const trace=[];
-  g.step(g.initial(),'R2',1,z,e=>trace.push(e));
-  assert.deepEqual(trace.map(x=>x.action),['T2','R1']);
-  assert.equal(trace[1].runnerUp,'L1');
 });
 test('the original order retires just before its author returns',()=>{
   const u=g.sitting(g.initial(),1,'L3');
@@ -85,26 +92,17 @@ test('the original order retires just before its author returns',()=>{
   assert.equal(s.standing,'');
 });
 test('a narrow roster limits only the next new order',()=>{
-  const s={...g.initial(),p:[1,2,5,3,1,2],reserve:6,old:'R3',recent:'T1',ceiling:1};
-  const a=g.sitting(s,1,'T1');
-  assert.equal(a.reserve,3);
+  const s={...g.initial(),p:[1,2,5,3,1,2],reserve:6,old:'R3',recent:'R1',ceiling:1};
   assert.equal(g.sitting(s,1,'L3').authority,8);
   assert(!g.orders({...s,authority:2}).includes('L3'));
 });
-test('the previous winning script is a losing regression case',()=>{
-  const v=g.verdict(play('L3 L1 R3 T1 T2 L3 L3 L3 L2 R2 R3 R3'.split(' ')));
-  assert.deepEqual(v,{win:false,coverage:60,authority:6,worst:5});
-});
-
-test('two sluice drafts can leave identical water but a different order to inherit',()=>{
-  const [a,b]=['T1','T2'].map(m=>{
-    const log=[];
-    g.step(g.initial(z),m,1,z,x=>log.push(x));
-    return log[0];
-  });
-  assert.deepEqual(a.before.p,b.before.p);
-  assert.equal(a.before.reserve,b.before.reserve);
-  assert.deepEqual([a.before.ceiling,b.before.ceiling,a.action,b.action],[1,2,'T1','L1']);
+test('matched calendars use locally counted wins and validate the signed orders',()=>{
+  const pair=match([measureCalendar(0),measureCalendar(3)],0);
+  assert.equal(pair.length,2);
+  const attempts=pair.map(({seed})=>({plan:search(g.scenario(seed),16).examples[0].plan,rating:3}));
+  assert(comparePair(pair,attempts).results.every(r=>r.score.win));
+  attempts[0].plan.pop();
+  assert.throws(()=>comparePair(pair,attempts));
 });
 test('late surges preserve total water in each ward and allow different peak sizes',()=>{
   const sizes=new Set(),queues=new Set();
@@ -112,9 +110,19 @@ test('late surges preserve total water in each ward and allow different peak siz
     const {queue,extra}=g.scenario(i);
     assert.deepEqual([g.initial(g.scenario(i)).old,g.initial(g.scenario(i)).recent],queue);
     queues.add(queue.join(' '));
+    assert.equal(new Set(extra[6]).size,3);
     sizes.add(extra[8].length);
     for(const t of [8,10])assert.deepEqual(extra[t].concat(extra[t+1]).sort(),[0,1,2,3,4,5]);
   }
-  assert.equal(queues.size,9);
+  assert.equal(queues.size,4);
   assert.equal(sizes.size,3);
+});
+
+test('the twelve seed fixtures match the rules and targets',()=>{
+  const data=JSON.parse(readFileSync(new URL('../../scenarios.json',import.meta.url)));
+  assert.equal(data.rules,g.rulesVersion);
+  assert.equal(data.game,g.game);
+  assert.deepEqual(data.targets,g.targets);
+  assert.equal(new Set(data.boards.map(row=>row.seed)).size,12);
+  for(const row of data.boards)assert.deepEqual(row.scenario,g.scenario(row.seed));
 });

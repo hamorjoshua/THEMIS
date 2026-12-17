@@ -1,4 +1,4 @@
-import {initial,orders,horizon,verdict,rulesVersion,targets} from './tools/balance/game.mjs';
+import {initial,orders,horizon,verdict,step} from './tools/balance/game.mjs';
 import {forecast,label,shifts,explain} from './tools/balance/forecast.mjs';
 import {match,comparePair} from './tools/balance/pair.mjs';
 import {bandFloor} from './tools/balance/routes.mjs';
@@ -7,16 +7,16 @@ const el=id=>document.getElementById(id);
 const wards='ABCDEF';
 const number=n=>n.toLocaleString('en-US');
 const picker=el('picker');
-const submit=el('select').querySelector('button');
-const measurements=new Map();
-let board, state, round, draft, verifying, counting;
-let calendars,trial,plan;
+const submit=el('select').querySelector('[type=submit]');
+
+let board, state, round, draft, verifying, signed=[];
+let calendars=[],trial,plan;
 
 function showMatch(){
   const pair=match(calendars,el('seed').valueAsNumber);
   el('match').textContent=pair?'Seeds '+pair[0].seed+' and '+pair[1].seed+
     ' have the closest route counts for this selection in its group. Replay your winning orders on the other calendar after both ratings.':
-    'Choose a development seed from 0 to 47 for a matched pair.';
+    'Group the calendars and select a seed with a partner in its group.';
   el('pair').disabled=el('reverse').disabled=!pair||!!verifying;
 }
 
@@ -47,32 +47,44 @@ function review(){
   };
 }
 
-function showBand() {
-  const rows=[...measurements.values()]
-    .filter(row=>bandFloor(row.standard)===Number(el('band').value))
-    .sort((a,b)=>a.standard-b.standard);
-  const options=rows.map(row=>new Option('Seed '+row.seed+' · '+number(row.standard),row.seed));
-  el('calendar').replaceChildren(...options);
-  el('seed').value=el('calendar').value;
-  showMatch();
-}
-
-function chooseCalendar() {
-  const bands=new Set([...measurements.values()].map(row=>bandFloor(row.standard)));
-  const options=[...bands].sort((a,b)=>a-b).map(floor=>
-    new Option(number(floor)+' to under '+number(floor*2),floor));
-  el('band').replaceChildren(...options);
-  const current=measurements.get(board?.seed);
-  if (current) el('band').value=bandFloor(current.standard);
-  showBand();
-  if (board) {
-    el('calendar').value=board.seed;
-    el('seed').value=board.seed;
-  }
+function chooseCalendar(){
+  el('seed').value=board.seed;
   el('error').textContent='';
   showMatch();
   picker.showModal();
 }
+el('measure').onclick=()=>{
+  const rows=[];
+  const worker=new Worker('./tools/balance/calendar-worker.mjs',{type:'module'});
+  el('measure').disabled=true;
+  worker.onerror=()=>{
+    el('progress').textContent='Grouping failed. Try again.';
+    el('measure').disabled=false;
+  };
+  worker.onmessage=({data})=>{
+    if(data.row){
+      rows.push(data.row);
+      el('progress').textContent='Checked '+rows.length+' of 48 calendars…';
+    }else if(data.complete){
+      calendars=rows.filter(r=>r.standard>0).sort((a,b)=>a.standard-b.standard);
+      el('progress').textContent='Select a seed by number of winning orders. '+calendars.length+' calendars have Standard wins.';
+      for(const floor of new Set(calendars.map(row=>bandFloor(row.standard)))){
+        const block=document.createElement('details');
+        block.innerHTML='<summary>'+number(floor)+' to under '+number(floor*2)+'</summary>';
+        for(const row of calendars.filter(r=>bandFloor(r.standard)===floor)){
+          const btn=document.createElement('button');
+          btn.type='button';
+          btn.textContent='Seed '+row.seed+' · '+number(row.standard);
+          btn.onclick=()=>{el('seed').value=row.seed;showMatch();};
+          block.append(btn);
+        }
+        el('groups').append(block);
+      }
+      showMatch();
+    }
+  };
+  worker.postMessage({group:true});
+};
 
 function showCounts(row) {
   const medal=row.distinction?'Distinction has '+number(row.distinction)+'.':'Distinction is impossible here.';
@@ -80,7 +92,7 @@ function showCounts(row) {
 }
 
 function start(seed,session=null) {
-  const known=measurements.get(seed);
+
   const worker=new Worker('./tools/balance/calendar-worker.mjs',{type:'module'});
   verifying=worker;
   submit.disabled=true;
@@ -89,7 +101,7 @@ function start(seed,session=null) {
   el('choose').disabled=true;
   el('pair').disabled=el('reverse').disabled=true;
   el('problem').textContent='';
-  function failed() {
+  function failed(message) {
     verifying=null;
     submit.disabled=false;
     el('advance').disabled=false;
@@ -97,24 +109,15 @@ function start(seed,session=null) {
     showMatch();
     const notice=el(picker.open?'error':trial?'problem':'loading');
     notice.hidden=false;
-    notice.textContent='Could not verify seed '+seed+'. Try again.';
+    notice.textContent=message||'Could not verify seed '+seed+'. Try again.';
     el('choose').disabled=false;
   }
-  worker.onerror=()=>{
-    if (counting===worker) el('counts').textContent='Route counts unavailable.';
-    if (verifying===worker) failed();
-  };
+  worker.onerror=()=>{if(verifying===worker)failed();};
   worker.onmessage=({data})=>{
-    if (data.counts) {
-      measurements.set(seed,data.counts);
-      if (counting===worker) showCounts(data.counts);
-      return;
-    }
-    if (verifying!==worker) return;
-    if (data.status!=='verified') return failed();
+    if(verifying!==worker)return;
+    if(data.error)return failed(data.error);
     verifying=null;
-    counting?.terminate();
-    counting=known?null:worker;
+    signed=[];
     submit.disabled=false;
     trial=session;
     plan=[];
@@ -128,15 +131,14 @@ function start(seed,session=null) {
     state=initial(board.scenario);
     round=1;
     draft='L2';
-    if (known) showCounts(known);
-    else el('counts').textContent='Counting Standard routes…';
+    showCounts(data.counts);
     if(picker.open)picker.close();
     el('loading').hidden=true;
     el('desk').hidden=false;
     el('choose').disabled=false;
     render();
   };
-  worker.postMessage({seed,measure:!known});
+  worker.postMessage({seed});
 }
 
 function render() {
@@ -156,13 +158,22 @@ function render() {
   const levels=(title,values)=>'<tr><th scope="row">'+title+'</th>'+
     values.map(value=>'<td class="'+(value>1?'miss':'')+'">'+value+'</td>').join('')+'</tr>';
   el('water').innerHTML='<tr><th>Water</th>'+[...wards].map(ward=>'<th scope="col">'+ward+'</th>').join('')+'</tr>'+
-    (finished?'':levels('Now',state.p))+levels('Close',result.p);
+    (finished?'':levels('Now',state.p))+levels(finished?'Final':'Central',result.p);
   el('resources').innerHTML=['reserve','authority','coverage'].map(key=>
-    '<span>'+key[0].toUpperCase()+key.slice(1)+' '+change(state[key],result[key])+'</span>').join('');
+    '<span>'+key[0].toUpperCase()+key.slice(1)+' '+(key==='coverage'?state[key]:change(state[key],result[key]))+'</span>').join('');
   el('inherited').textContent=(state.left?'Standing '+state.standing+' ('+state.left+' left) · ':'')+
     'Inherited '+state.old+' then '+state.recent+' · '+shifts(state.ceiling)+' free';
   el('draft').hidden=finished;
   el('finish').textContent='';
+  el('last').hidden=!signed.length;
+  el('replies').replaceChildren(...signed.map(reply=>{
+    const article=document.createElement('article');
+    const north=reply.actor==='V';
+    const next=north?'South':'Central';
+    article.innerHTML='<div class="line"><b>'+(north?'North':'South')+' · '+label(reply.action)+
+      '</b><strong>'+next+' gets '+shifts(Number(reply.action[1]))+'</strong></div>'+explain(reply);
+    return article;
+  }));
   if (finished) {
     const win=verdict(state).win;
     if(win&&!trial&&calendars.some(row=>row.seed===board.seed)){
@@ -175,7 +186,7 @@ function render() {
       el('adapt').onclick=()=>start(alternative.seed);
     }
     el('finish').textContent=win?'Standard achieved.':state.lost?'Authority exhausted.':
-      'Standard missed. Finish with 70 coverage, 5 authority and all water at 2 or below.';
+      'Standard missed. Finish with 71 coverage, 5 authority and all water at 2 or below.';
     return;
   }
 
@@ -184,16 +195,9 @@ function render() {
     button.setAttribute('aria-pressed',String(draft.includes(button.value)));
     button.disabled=!legal.some(order=>order.includes(button.value));
   }
-  el('cost').textContent='Cost '+preview.cost+' authority · North may call '+shifts(Number(draft[1]))+'.';
-  el('replies').replaceChildren(...preview.replies.map(reply=>{
-    const article=document.createElement('article');
-    const north=reply.actor==='V';
-    const next=north?'South':'Central';
-    article.innerHTML='<div class="line"><b>'+(north?'North':'South')+' · '+label(reply.action)+
-      '</b><strong>'+next+' gets '+shifts(Number(reply.action[1]))+'</strong></div>'+explain(reply);
-    return article;
-  }));
-  el('sign').textContent='Sign '+label(draft)+' · '+(result.coverage-state.coverage)+' coverage';
+  el('cost').textContent='Central only · cost '+preview.cost+' authority · North may call '+shifts(Number(draft[1]))+'.';
+  el('sign').textContent='Sign '+label(draft);
+
 }
 
 el('choose').onclick=chooseCalendar;
@@ -207,9 +211,7 @@ picker.onclose=()=>{
   verifying=null;
   submit.disabled=false;
 };
-el('band').onchange=showBand;
-el('calendar').onchange=()=>{ el('seed').value=el('calendar').value; showMatch(); };
-el('seed').oninput=()=>{ el('calendar').value=el('seed').value; showMatch(); };
+el('seed').oninput=showMatch;
 el('pair').onclick=()=>playPair(false);
 el('reverse').onclick=()=>playPair(true);
 el('rate').onsubmit=event=>{
@@ -235,7 +237,8 @@ for (const button of document.querySelectorAll('.buttons button')) {
   };
 }
 el('sign').onclick=()=>{
-  state=forecast(state,draft,round,board.scenario).next;
+  signed=[];
+  state=step(state,draft,round,board.scenario,reply=>signed.push(reply));
   plan.push(draft);
   round++;
   if (!orders(state).includes(draft)) draft=draft[0]+state.ceiling;
@@ -243,14 +246,4 @@ el('sign').onclick=()=>{
   el('round').focus();
 };
 
-try {
-  const data=await fetch('./docs/balance/THEMIS-calendars.json').then(response=>response.json());
-  if (data.rules!==rulesVersion || data.targets.standard!==targets.standard ||
-      data.targets.distinction!==targets.distinction) throw Error('Stale calendar counts');
-  calendars=data.calendars;
-  for (const row of calendars) measurements.set(row.seed,row);
-  start(0);
-} catch (error) {
-  el('loading').textContent='Calendar list unavailable. Serve this checkout over HTTP and reload.';
-  console.error(error);
-}
+start(0);

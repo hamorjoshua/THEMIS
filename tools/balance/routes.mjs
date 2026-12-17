@@ -1,5 +1,5 @@
 // Count winning order sequences exactly, merging prefixes with identical future rules.
-// There are at most 9^12 sequences, so integer counts fit exactly in JS Numbers.
+// There are at most 6^12 sequences, so integer counts fit exactly in JS Numbers.
 import {orders, initial, scenario, step, horizon, key, verdict, targets} from './game.mjs';
 
 export function bandFloor(wins) {

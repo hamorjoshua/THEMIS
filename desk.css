@@ -15,7 +15,7 @@ header { border-bottom:2px solid; padding-bottom:10px }
 h1,h2 { font:normal clamp(23px,5vw,32px)/1.2 Georgia,serif; margin:0; letter-spacing:-.03em }
 small,label { font:600 12px/1.4 ui-monospace,monospace; color:var(--green); letter-spacing:.04em; text-transform:uppercase }
 p { margin:8px 0 }
-button,input,select {
+button,input {
   color:inherit;
   background:var(--paper);
   font:inherit;
@@ -24,7 +24,7 @@ button,input,select {
   min-height:44px;
   padding:6px 10px;
 }
-button,select,summary { cursor:pointer }
+button,summary { cursor:pointer }
 button:disabled { opacity:.5; cursor:default }
 :focus-visible { outline:3px solid #bc6923; outline-offset:2px }
 #round { margin:10px 0; flex-wrap:wrap }
@@ -50,7 +50,7 @@ summary { padding:11px 0; color:var(--green) }
 #counts { color:#4c5654; margin:0 }
 dialog { width:min(92vw,460px); background:var(--paper); color:inherit; border:1px solid var(--rule); border-radius:6px; padding:18px }
 dialog::backdrop { background:#202d2f99 }
-select,input,label { display:block; width:100% }
+input,label { display:block; width:100% }
 label { margin:16px 0 5px }
 #error { color:#a24125 }
 @media (max-width:380px) {
@@ -64,3 +64,6 @@ label { margin:16px 0 5px }
 #picker{max-height:92dvh;overflow:auto}
 #picker hr{margin:16px 0;border:0;border-top:1px solid var(--rule)}
 #picker button{margin-bottom:4px}
+
+#verb{grid-template-columns:repeat(2,1fr)}
+#groups button{margin-right:4px}

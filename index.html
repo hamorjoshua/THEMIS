@@ -24,17 +24,18 @@
     <p id="inherited"></p>
     <section id="draft">
       <div role="group" aria-label="New Central order" class="buttons" id="verb">
-        <button value="L">Levy</button><button value="R">Relief</button><button value="T">Transfer</button>
+        <button value="L">Levy</button><button value="R">Relief</button>
       </div>
       <div role="group" aria-label="Shifts on the new order" class="buttons" id="scope">
         <button value="1">1 shift</button><button value="2">2 shifts</button><button value="3">3 shifts</button>
       </div>
       <div id="prediction" aria-live="polite">
         <p id="cost"></p>
-        <div id="replies"></div>
+
       </div>
       <button id="sign" class="primary"></button>
     </section>
+    <section id="last" hidden><h2>Last signed round</h2><div id="replies"></div></section>
     <p id="finish" role="status"></p>
     <section id="rematch" hidden>
       <p id="challenge"></p>
@@ -43,12 +44,7 @@
     <section id="trial" hidden>
       <form id="rate">
         <label for="effort">How difficult was this calendar?</label>
-        <select id="effort" required>
-          <option value="">Choose a rating</option>
-          <option value="1">1 · Very easy</option><option value="2">2 · Easy</option>
-          <option value="3">3 · Moderate</option><option value="4">4 · Hard</option>
-          <option value="5">5 · Very hard</option>
-        </select>
+        <input id="effort" type="number" min="1" max="5" required placeholder="1 very easy to 5 very hard">
         <button class="primary" id="advance"></button>
       </form>
       <p id="problem" role="alert"></p>
@@ -64,22 +60,20 @@
       <p>Each round adds one water to every ward and three more to the listed wards.</p>
       <ol id="surges"></ol>
       <p>Central, North and South each run standing duty, the two inherited orders and their own draft in order. A three-shift order becomes standing duty for six sittings on retirement, replacing any previous duty.</p>
-      <p>Levy adds water outside and builds reserves. Relief spends reserves to pump water. Transfer moves home water outside. North serves A and B, Central C and D, South E and F.</p>
-      <p>At close, each ward at 0 or 1 earns one coverage. Each ward at 5 or more costs one authority. If all wards are at 2 or below, regain one authority.</p>
-      <p>Standard requires at least 70 coverage, 5 authority and every ward at 2 or below after round 12.</p>
+      <p>Levy adds water outside and builds reserves. Relief spends reserves to pump water. North serves A and B, Central C and D, South E and F.</p>
+      <p>At close, each ward at 0 or 1 earns one coverage. Each ward at 5 or more costs one authority. On even rounds, if all wards are at 2 or below, regain one authority.</p>
+      <p>Standard requires at least 71 coverage, 5 authority and every ward at 2 or below after round 12.</p>
     </details>
     <p id="counts" role="status"></p>
   </section>
   <dialog id="picker" aria-labelledby="pickerTitle">
     <div class="line"><h2 id="pickerTitle">Choose a calendar</h2><button id="cancel">Close</button></div>
     <form id="select">
-      <p>Choose a range to compare calendars. Each route counts one sequence of 12 orders that wins on Standard.</p>
-      <label for="band">Winning routes</label>
-      <select id="band"></select>
-      <label for="calendar">Calendar and exact route count</label>
-      <select id="calendar"></select>
-      <label for="seed">Or enter a seed from 0 to 809999</label>
-      <input id="seed" type="number" min="0" max="809999" required inputmode="numeric">
+      <button type="button" id="measure">Group 48 development calendars</button>
+      <p id="progress" role="status">Count Standard wins on this device to find comparable calendars.</p>
+      <div id="groups"></div>
+      <label for="seed">Or enter a seed from 0 to 359999</label>
+      <input id="seed" type="number" min="0" max="359999" required inputmode="numeric">
       <p id="error" role="alert"></p>
       <button class="primary" type="submit">Start a new campaign</button>
       <hr>

@@ -1,13 +1,14 @@
-// Return a verified board immediately. Exact counting for a custom seed can
-// take longer, and should never block a player changing a draft.
-import {deal} from './deal.mjs';
 import {measureCalendar} from './routes.mjs';
+import {scenario,catalogSize} from './game.mjs';
 
-self.onmessage=({data:{seed,measure}})=>{
-  const result=deal(seed);
-  self.postMessage(result);
-  if (measure && result.status==='verified') {
-    self.postMessage({counts:measureCalendar(seed)});
-  }
+// Derive exact counts locally. Zero-win calendars never enter the picker.
+self.onmessage=({data:{seed,group}})=>{
+  if(group){
+    for(let i=0;i<48;i++)self.postMessage({row:measureCalendar(i)});
+    self.postMessage({complete:true});
+  }else if(Number.isInteger(seed)&&seed>=0&&seed<catalogSize){
+    const counts=measureCalendar(seed);
+    self.postMessage(counts.standard?{counts,board:{seed,scenario:scenario(seed)}}:{error:'This calendar has no Standard win.'});
+  }else self.postMessage({error:'Invalid seed.'});
   self.close();
 };
