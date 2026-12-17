@@ -14,6 +14,16 @@ The player is responsible for the whole system's performance, including the sect
 
 **Baseline.** Use the following deterministic campaign for initial development. Its values and response preferences are proposed tuning. Inheritance, changing beneficiaries, scope and the longer life of exceptional powers should survive tuning.
 
+### Core scenario generation
+
+Seed zero preserves the reference campaign below. Rotate the extra arrivals independently across the three four-round stages. Preserve the number of affected sectors, home pairs, standing duration and opening queue. Identical arrival sets count once. The complete layout and schedule are public at setup. Store the realized configuration, generator version and seed. Replaying a saved decision must produce the same response.
+
+### Before building the interface
+
+Run `npm test` and `npm run balance` first. Require a legal winning replay for every proposed playable scenario. Keep unresolved seeds in development, broaden the search and distinguish a search miss from an impossibility proof. Compare winning openings, recovery after single changes and fixed scripts across unseen boards. Count illegal continuations separately. Match the original examples before adjusting a target.
+
+Before implementation of the planner, test whether players predict the inherited order as well as the home outcome. Use FORECAST.md first and reveal the explanation only after recording the prediction. See [BALANCE.md](BALANCE.md) for the headless test plan and first results.
+
 ## 2. Position and cadence
 
 A campaign lasts 12 rounds. Each round has three sittings, always U, V, W. One choice by the player resolves all three. A sitting is one body's complete action, including inheritance. These two clocks matter when reading an expiry.
@@ -147,7 +157,7 @@ Save round, pressure vector, reserve, authority, cumulative and per-sector cover
 3. Build the phone planner and inherited-action trace. Verify that previewing every candidate in reverse order changes neither the result nor the log.
 4. Compare fixed decisions, greedy immediate relief, maximizing one-round coverage and a planner looking two rounds ahead. Measure how often the preferred decision changes after the replies, the sector distribution of coverage and the fraction of authority spent on overrides.
 
-**Experiments.** First rotate which sectors receive the extra arrivals using a fixed scenario calendar. Separately test a longer standing duration and a second opening queue. The central balance question is whether a powerful precedent sometimes deserves deliberate replacement even when its immediate effect is beneficial. Keep the three changes distinguishable in results.
+**Optional rule experiment.** Vary the starting queue and standing duration separately to isolate their effects on inheritance.
 
 ### Longer campaign experiment
 
@@ -172,4 +182,4 @@ Use a pure JavaScript rules module with operations for initialization, legal ord
 
 Package independently with Vite, a web app manifest, locally bundled assets, relative asset paths and a service worker scoped to this repository's URL. Use `themis` as the namespace for saves and caches. Apply updates between drafts and preserve the current run across compatible updates.
 
-Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through the replacement of a standing power, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. These are targets for the future implementation.
+Provide `npm test` for the rule examples and replay checks, `npm run balance` for strategy comparisons, and `npm run build` followed by `npm run preview` for the installable version. On a phone, install from HTTPS, play through the replacement of a standing power, close, reopen offline and compare the next forecast with a continuous run. Test a second game under the same host for save and cache isolation. Build, installation and offline checks remain future work.
