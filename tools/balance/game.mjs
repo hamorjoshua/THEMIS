@@ -68,7 +68,7 @@ function apply(s, actor, action) {
   }
 }
 
-export function sitting(input,actor,m) {
+export function sitting(input,actor,m,observeWater) {
   if(!choices.includes(m))throw RangeError('Invalid order');
   const s = {...input,p:input.p.slice()};
   s.authority -= Math.max(0,+m[1]-s.ceiling);
@@ -78,6 +78,7 @@ export function sitting(input,actor,m) {
   }
   apply(s,actor,s.old);
   apply(s,actor,s.recent);
+  observeWater?.('inherited',s.p.slice());
   apply(s,actor,m);
   if (s.old[1]==='3') {
     s.standing = s.old[0]+'1';
@@ -125,10 +126,11 @@ export function rival(s,actor,observe) {
   return best.after;
 }
 
-export function central(input,m,t,z) {
+export function central(input,m,t,z,observeWater) {
   const s = {...input,p:input.p.map(v=>v+1)};
   for (const i of z.extra[t-1]) s.p[i]+=3;
-  return sitting(s,1,m);
+  observeWater?.('arrivals',s.p.slice());
+  return sitting(s,1,m,observeWater);
 }
 export function step(input,m,t,z,observe) {
   const v = rival(central(input,m,t,z),0,observe);

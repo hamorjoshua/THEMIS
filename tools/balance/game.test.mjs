@@ -126,3 +126,13 @@ test('the twelve seed fixtures match the rules and targets',()=>{
   assert.equal(new Set(data.boards.map(row=>row.seed)).size,12);
   for(const row of data.boards)assert.deepEqual(row.scenario,g.scenario(row.seed));
 });
+
+test('the wallboard sees arrivals and inherited writs without changing the forecast',()=>{
+  const layout=g.scenario(0), state=g.initial(layout);
+  const readings={};
+  const draft=forecast(state,'L2',1,layout,(stage,p)=>readings[stage]=p);
+  assert.deepEqual(readings.arrivals,[7,1,2,4,1,2]);
+  assert.deepEqual(readings.inherited,[7,2,0,2,1,2]);
+  assert.deepEqual(draft,forecast(state,'L2',1,layout));
+  assert.deepEqual(state,g.initial(layout));
+});

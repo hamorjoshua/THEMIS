@@ -30,9 +30,9 @@ export function explain(reply) {
   return reasons.join(' ');
 }
 
-export function forecast(state,order,round,scenario) {
+export function forecast(state,order,round,scenario,observeWater) {
   if (state.lost || !Number.isInteger(round) || round<1 || round>horizon || !orders(state).includes(order)) {
     throw Error('Illegal draft');
   }
-  return {next:central(state,order,round,scenario),cost:Math.max(0,Number(order[1])-state.ceiling)};
+  return {next:central(state,order,round,scenario,observeWater),cost:Math.max(0,Number(order[1])-state.ceiling)};
 }
