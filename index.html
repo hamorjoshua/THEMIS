@@ -35,17 +35,17 @@
             <div role="group" aria-label="Shifts on the new order" class="buttons" id="scope">
               <button value="1">1 shift</button><button value="2">2 shifts</button><button value="3">3 shifts</button>
             </div>
-            <div id="prediction" aria-live="polite">
-              <div id="deltas" class="stats"></div>
-              <p id="cost"></p>
-            </div>
-            <div class="actions"><button id="undo">Undo</button><button id="sign" class="primary"></button></div>
-            <p id="alternative" class="counter"></p>
+            <div class="actions"><button id="undo">Undo</button><span id="cost"></span><button id="sign" class="primary"></button></div>
           </div>
         </section>
         <details id="last" hidden><summary>Archive · signed rounds</summary><div id="replies"></div></details>
         <details data-wide><summary>Water ledger</summary>
-          <p>Read the walls from current water to the end of Central’s sitting. The flood line is five. A pale notch marks the other stamp. Tap a writ to trace its effects. North and South open their envelopes only after signing.</p>
+          <div id="prediction" aria-live="polite">
+            <div id="deltas" class="stats"></div>
+            <p id="alternative"></p>
+          </div>
+          <p>Numbers on the arrows match the queue. A star marks standing duty. L adds water, R pumps it. The baton shows North’s shift limit.</p>
+          <p>Read the walls from current water to the end of Central’s sitting. The flood line is five. A pale notch marks the other stamp. Tap a writ to highlight its effects. North and South open their envelopes only after signing.</p>
           <table id="water" aria-label="Ward water levels"></table>
         </details>
         <p id="finish" role="status"></p>
