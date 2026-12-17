@@ -229,3 +229,9 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
   body::before { height:calc(env(safe-area-inset-top) + 12px) }
   header { padding-top:calc(env(safe-area-inset-top) + 28px) }
 }
+
+/* Distinguish North's signed reply from the new Central preview. */
+#city .north-reply { visibility:hidden }
+#city:has(.north-reply.tip-focus,[data-chair="0"].tip-focus) svg>.route { visibility:hidden }
+#city .north-reply.tip-focus { visibility:visible; outline-width:1px!important; outline-offset:1px!important }
+#city:has(.north-reply.tip-focus) [data-chair="0"] b { border:2px solid #ffdf78 }
