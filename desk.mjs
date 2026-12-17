@@ -166,9 +166,9 @@ function writs(){
     const duty=order[1]==='3'?' Then 1 shift for up to 6 sittings.':'';
     return `<div><small>${['Oldest','Newer','Your draft'][i]}</small>
       <b>${label(order)}</b><span>${i===2?'Central':'Writ'}</span>
-      <small>Retires ${expiry}.${duty}</small></div>`;
+      <small>Ends ${expiry}.${duty}</small></div>`;
   }).join('');
-  return `<div class="line"><b>Orders in force →</b><small>Standing · ${standing}</small></div>
+  return `<div class="line"><b>Orders in force</b><small>Standing · ${standing}</small></div>
     <div class="rail">${chits}</div>`;
 }
 
