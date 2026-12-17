@@ -11,8 +11,11 @@
     "balance": "node tools/balance/balance.mjs",
     "transfer": "node tools/balance/transfer.mjs",
     "stress": "node tools/balance/stress.mjs",
+    "habits": "node tools/balance/habits.mjs",
+    "inheritance": "node tools/balance/inheritance.mjs",
     "exact": "node tools/balance/exact.mjs",
     "predict": "node tools/balance/predict.mjs",
-    "cards": "node tools/balance/predict.mjs --cards"
+    "cards": "node tools/balance/predict.mjs --cards",
+    "surges": "node tools/balance/surges.mjs"
   }
 }

@@ -1,0 +1,173 @@
+{
+  "script": [
+    "L2",
+    "L3",
+    "R3",
+    "R2",
+    "R2",
+    "R3",
+    "R2",
+    "R2",
+    "R3",
+    "R2",
+    "R2",
+    "R3"
+  ],
+  "width": 16,
+  "total": 720,
+  "substitutions": {
+    "tested": 96,
+    "bestWins": 618,
+    "bestChanges": [
+      {
+        "round": 11,
+        "order": "L3"
+      }
+    ]
+  },
+  "scriptWins": 552,
+  "alternativeWins": 168,
+  "unresolved": 0,
+  "trials": [
+    {
+      "odd": "ABC",
+      "even": "DEF",
+      "wins": 6,
+      "verifiedAlternatives": 30,
+      "unresolved": []
+    },
+    {
+      "odd": "ABD",
+      "even": "CEF",
+      "wins": 0,
+      "verifiedAlternatives": 36,
+      "unresolved": []
+    },
+    {
+      "odd": "ACD",
+      "even": "BEF",
+      "wins": 30,
+      "verifiedAlternatives": 6,
+      "unresolved": []
+    },
+    {
+      "odd": "BCD",
+      "even": "AEF",
+      "wins": 30,
+      "verifiedAlternatives": 6,
+      "unresolved": []
+    },
+    {
+      "odd": "ABE",
+      "even": "CDF",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "ACE",
+      "even": "BDF",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "BCE",
+      "even": "ADF",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "ADE",
+      "even": "BCF",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "BDE",
+      "even": "ACF",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "CDE",
+      "even": "ABF",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "ABF",
+      "even": "CDE",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "ACF",
+      "even": "BDE",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "BCF",
+      "even": "ADE",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "ADF",
+      "even": "BCE",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "BDF",
+      "even": "ACE",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "CDF",
+      "even": "ABE",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    },
+    {
+      "odd": "AEF",
+      "even": "BCD",
+      "wins": 6,
+      "verifiedAlternatives": 30,
+      "unresolved": []
+    },
+    {
+      "odd": "BEF",
+      "even": "ACD",
+      "wins": 6,
+      "verifiedAlternatives": 30,
+      "unresolved": []
+    },
+    {
+      "odd": "CEF",
+      "even": "ABD",
+      "wins": 6,
+      "verifiedAlternatives": 30,
+      "unresolved": []
+    },
+    {
+      "odd": "DEF",
+      "even": "ABC",
+      "wins": 36,
+      "verifiedAlternatives": 0,
+      "unresolved": []
+    }
+  ]
+}

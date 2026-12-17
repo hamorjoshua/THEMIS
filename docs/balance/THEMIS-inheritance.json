@@ -1,0 +1,81 @@
+{
+  "plan": [
+    "L2",
+    "L3",
+    "R3",
+    "R2",
+    "R2",
+    "R3",
+    "R2",
+    "R2",
+    "R3",
+    "R2",
+    "R2",
+    "R3"
+  ],
+  "comparisons": [
+    {
+      "old": "L1",
+      "recent": "L1",
+      "wins": 60,
+      "illegal": 0,
+      "losses": 12
+    },
+    {
+      "old": "L1",
+      "recent": "R1",
+      "wins": 72,
+      "illegal": 0,
+      "losses": 0
+    },
+    {
+      "old": "L1",
+      "recent": "T1",
+      "wins": 72,
+      "illegal": 0,
+      "losses": 0
+    },
+    {
+      "old": "R1",
+      "recent": "L1",
+      "wins": 60,
+      "illegal": 0,
+      "losses": 12
+    },
+    {
+      "old": "R1",
+      "recent": "R1",
+      "wins": 60,
+      "illegal": 0,
+      "losses": 12
+    },
+    {
+      "old": "R1",
+      "recent": "T1",
+      "wins": 72,
+      "illegal": 0,
+      "losses": 0
+    },
+    {
+      "old": "T1",
+      "recent": "L1",
+      "wins": 72,
+      "illegal": 0,
+      "losses": 0
+    },
+    {
+      "old": "T1",
+      "recent": "R1",
+      "wins": 60,
+      "illegal": 0,
+      "losses": 12
+    },
+    {
+      "old": "T1",
+      "recent": "T1",
+      "wins": 72,
+      "illegal": 0,
+      "losses": 0
+    }
+  ]
+}

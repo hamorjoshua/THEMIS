@@ -1,0 +1,45 @@
+{
+  "sample": "300 uniform-legal campaigns on scenario 0 under the current rules",
+  "total": 4440,
+  "v1Deciders": [
+    227,
+    1460,
+    0,
+    106,
+    727,
+    574,
+    1346
+  ],
+  "currentDeciders": [
+    {
+      "name": "home flooding",
+      "count": 227
+    },
+    {
+      "name": "home water",
+      "count": 1460
+    },
+    {
+      "name": "city flooding",
+      "count": 106
+    },
+    {
+      "name": "chair objective",
+      "count": 727
+    },
+    {
+      "name": "short roster",
+      "count": 574
+    },
+    {
+      "name": "habit",
+      "count": 1346
+    }
+  ],
+  "droppedCriterionChanges": 0,
+  "habitualChanges": {
+    "V": 0,
+    "W": 658
+  },
+  "oldVsNew": 658
+}
