@@ -136,3 +136,17 @@ test('the wallboard sees arrivals and inherited writs without changing the forec
   assert.deepEqual(draft,forecast(state,'L2',1,layout));
   assert.deepEqual(state,g.initial(layout));
 });
+
+test('the desk can trace each writ without changing the sitting',()=>{
+  const input={...g.initial(z),standing:'L1',left:1};
+  for(const actor of [0,1,2]){
+    const traces=[];
+    const after=g.sitting(input,actor,'R3',null,(slot,action,levels)=>{
+      traces.push([slot,action,levels.slice()]);
+      levels.fill(99);
+    });
+    assert.deepEqual(after,g.sitting(input,actor,'R3'));
+    assert.deepEqual(traces.map(([slot,m])=>[slot,m]),[[-1,'L1'],[0,input.old],[1,input.recent],[2,'R3']]);
+    assert.deepEqual(traces.at(-1)[2],after.p);
+  }
+});
