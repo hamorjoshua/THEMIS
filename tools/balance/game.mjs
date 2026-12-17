@@ -109,10 +109,18 @@ export function rival(s,actor,observe,staff=false) {
     // Simplified predictor can see home pressure and the two tie-breaks only.
     const short = x => [x.key[0],x.key[1],x.key[4],x.key[5]];
     const alt = candidates.slice().sort((a,b)=>compare(short(a),short(b)))[0];
-    const decisive = best.key.findIndex((x,i)=>x!==candidates[1].key[i])+1;
+    // The closest other verb can hide the reason for the shift count.
+    // Compare each legal roster of the chosen verb against the same winner.
+    const firstDifference = key => best.key.findIndex((value,i)=>value!==key[i]);
+    const decisive = firstDifference(candidates[1].key)+1;
+    const rosters = candidates.slice(1).filter(row=>row.action[0]===best.action[0]).map(({action,key})=>{
+      const index = firstDifference(key);
+      return {action, reason:criteria[index], chosen:best.key[index], other:key[index]};
+    });
     const result = x => ({pressure:x.after.p, reserve:x.after.reserve});
     observe({actor:actor===0?'V':'W',before:s,legal:candidates.map(x=>x.action).sort(),
-      action:best.action, guess:alt.action, actual:result(best), predicted:result(alt), decisive, reason:criteria[decisive-1], runnerUp:candidates[1].action});
+      action:best.action, guess:alt.action, actual:result(best), predicted:result(alt),
+      decisive, reason:criteria[decisive-1], runnerUp:candidates[1].action, rosters});
   }
   return best.after;
 }

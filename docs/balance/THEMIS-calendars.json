@@ -1,0 +1,250 @@
+{
+  "rules": 4,
+  "targets": {
+    "lesson": 62,
+    "standard": 70,
+    "distinction": 72
+  },
+  "calendars": [
+    {
+      "seed": 0,
+      "standard": 18086811,
+      "distinction": 3907785
+    },
+    {
+      "seed": 1,
+      "standard": 8891321,
+      "distinction": 1224365
+    },
+    {
+      "seed": 2,
+      "standard": 2693898,
+      "distinction": 316369
+    },
+    {
+      "seed": 3,
+      "standard": 8620403,
+      "distinction": 945532
+    },
+    {
+      "seed": 4,
+      "standard": 332650,
+      "distinction": 0
+    },
+    {
+      "seed": 5,
+      "standard": 6642120,
+      "distinction": 1088757
+    },
+    {
+      "seed": 6,
+      "standard": 7453490,
+      "distinction": 1423344
+    },
+    {
+      "seed": 7,
+      "standard": 5969691,
+      "distinction": 893666
+    },
+    {
+      "seed": 8,
+      "standard": 3537145,
+      "distinction": 0
+    },
+    {
+      "seed": 9,
+      "standard": 5833435,
+      "distinction": 397535
+    },
+    {
+      "seed": 10,
+      "standard": 10776018,
+      "distinction": 1743374
+    },
+    {
+      "seed": 11,
+      "standard": 1208748,
+      "distinction": 115421
+    },
+    {
+      "seed": 12,
+      "standard": 9792084,
+      "distinction": 1757230
+    },
+    {
+      "seed": 13,
+      "standard": 3681341,
+      "distinction": 619708
+    },
+    {
+      "seed": 14,
+      "standard": 16009861,
+      "distinction": 3331415
+    },
+    {
+      "seed": 15,
+      "standard": 2197241,
+      "distinction": 0
+    },
+    {
+      "seed": 16,
+      "standard": 442565,
+      "distinction": 0
+    },
+    {
+      "seed": 17,
+      "standard": 2259233,
+      "distinction": 0
+    },
+    {
+      "seed": 18,
+      "standard": 10110347,
+      "distinction": 1620818
+    },
+    {
+      "seed": 19,
+      "standard": 4376026,
+      "distinction": 597611
+    },
+    {
+      "seed": 20,
+      "standard": 2350295,
+      "distinction": 292018
+    },
+    {
+      "seed": 21,
+      "standard": 6227490,
+      "distinction": 892086
+    },
+    {
+      "seed": 22,
+      "standard": 762496,
+      "distinction": 0
+    },
+    {
+      "seed": 23,
+      "standard": 5764501,
+      "distinction": 986839
+    },
+    {
+      "seed": 24,
+      "standard": 5353636,
+      "distinction": 842789
+    },
+    {
+      "seed": 25,
+      "standard": 8086447,
+      "distinction": 1370660
+    },
+    {
+      "seed": 26,
+      "standard": 4224869,
+      "distinction": 0
+    },
+    {
+      "seed": 27,
+      "standard": 6151279,
+      "distinction": 499550
+    },
+    {
+      "seed": 28,
+      "standard": 9568735,
+      "distinction": 1492579
+    },
+    {
+      "seed": 29,
+      "standard": 2293681,
+      "distinction": 256992
+    },
+    {
+      "seed": 30,
+      "standard": 5325654,
+      "distinction": 764595
+    },
+    {
+      "seed": 31,
+      "standard": 6370560,
+      "distinction": 1246698
+    },
+    {
+      "seed": 32,
+      "standard": 11161038,
+      "distinction": 1916097
+    },
+    {
+      "seed": 33,
+      "standard": 1942981,
+      "distinction": 0
+    },
+    {
+      "seed": 34,
+      "standard": 864158,
+      "distinction": 0
+    },
+    {
+      "seed": 35,
+      "standard": 1882656,
+      "distinction": 0
+    },
+    {
+      "seed": 36,
+      "standard": 18933137,
+      "distinction": 4414108
+    },
+    {
+      "seed": 37,
+      "standard": 9289834,
+      "distinction": 1467013
+    },
+    {
+      "seed": 38,
+      "standard": 1505127,
+      "distinction": 166970
+    },
+    {
+      "seed": 39,
+      "standard": 6632892,
+      "distinction": 907711
+    },
+    {
+      "seed": 40,
+      "standard": 437562,
+      "distinction": 0
+    },
+    {
+      "seed": 41,
+      "standard": 8087657,
+      "distinction": 1501451
+    },
+    {
+      "seed": 42,
+      "standard": 7360665,
+      "distinction": 1294989
+    },
+    {
+      "seed": 43,
+      "standard": 5905513,
+      "distinction": 870499
+    },
+    {
+      "seed": 44,
+      "standard": 3906242,
+      "distinction": 0
+    },
+    {
+      "seed": 45,
+      "standard": 6371746,
+      "distinction": 434307
+    },
+    {
+      "seed": 46,
+      "standard": 6262835,
+      "distinction": 832557
+    },
+    {
+      "seed": 47,
+      "standard": 2069968,
+      "distinction": 192096
+    }
+  ]
+}
