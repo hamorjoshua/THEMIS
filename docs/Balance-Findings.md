@@ -1,29 +1,25 @@
-# THEMIS · What will the next chair inherit?
+# Until Further Notice · The first roster
 
-**A perfect finish is possible on some calendars and impossible on others.** The first five exact counts keep the authority floor of five and the final water ceiling of two. They count order sequences, including distinct choices that converge to the same position.
+The prior opening gave the most recent chair one shift and handed Central two. It also made some calendars unwinnable. With first surge A and the starting queue R1 T1 or T1 T1, even the best of the nine first orders gave at most three coverage. Eleven perfect rounds add 66, leaving a ceiling of 69. Those two queues, six second-stage rotations and 2,500 late calendars account for **30,000** impossible starts at a target of 70. This bound need not detect every bad start.
 
-| Seed | Lesson at 62 | Standard at 70 | Distinction at 72 |
+The most recent chair now writes a two-shift order. Its roster is exactly what Central receives. The older order still has one shift. There are still nine starting pairs and 810,000 calendars. The [construction and replay](balance/THEMIS-cover.json) verified Standard on all of them with 8,555 different lines. It groups identical first eight rounds, then identical rounds nine and ten. It checks both final rounds on the actual calendar.
+
+## The range is wider
+
+| Seed | Lesson | Standard | Distinction |
 |---|---:|---:|---:|
-| 0 | 133,285,700 | 6,914,533 | 1,519,210 |
-| 1 | 123,753,354 | 2,716,054 | 0 |
-| 2 | 143,589,811 | 2,266,022 | 168,805 |
-| 3 | 254,642,671 | 16,499,097 | 2,297,489 |
-| 4 | 56,645,876 | 800,539 | 0 |
+| 0 | 239,927,577 | 18,086,811 | 3,907,785 |
+| 1 | 167,231,692 | 8,891,321 | 1,224,365 |
+| 2 | 172,271,215 | 2,693,898 | 316,369 |
+| 3 | 205,756,856 | 8,620,403 | 945,532 |
+| 4 | 75,396,488 | 332,650 | 0 |
 
-Standard allows two missed ward-rounds. The exact number of winning sequences varies by more than twentyfold across these five boards. The figures cannot predict a person’s chance of winning. Show a perfect-coverage objective only with a verified route.
+[Exact counts](balance/THEMIS-exact.json) include distinct prefixes that converge on one position. Seed zero now has over 54 times as many Standard wins as seed four. Reaching 72 is impossible on seed four. Keep medals conditional. A shorter list of solutions need not mean a harder human decision.
 
-## How much survives a different flood?
+The [training-selected script](balance/THEMIS-stress.json) wins 103 of 480 boards, with 351 losses and 26 illegal continuations. The previous result was 195. The [comparison pool](balance/THEMIS-transfer.json) reaches 124 when selected after evaluation. The changed starting writ affects the leverage of the familiar loop. Some openings still invite it. See [matched starting pairs](balance/THEMIS-inheritance.json).
 
-The previous script won all 72 original calendars at the lesson threshold. On the new evaluation sample it won 302 of 480 at 62 and 117 at 70. A script selected and edited on 48 training boards reached **195 of 480** at 70. Its other results were 233 losses and 52 illegal continuations. A different script in the comparison pool reached 202 when ranked after evaluation. A reusable plan remains a serious possibility.
+## Forecast shifts separately
 
-The controlled 720-board test holds the initial writs fixed and repeats the same two triples for both late pairs. The earlier plan wins 342 at Standard, and the best single edit tested on that set wins 372. A different winning line was verified on each of the 378 original misses. The live generator also allows two- and four-ward peaks, changes the grouping between pairs and varies both initial writs.
+A home-focused predictor got home water right on all 262 sampled replies and matched 222 exact orders. Of the 40 errors, 35 had the right verb and wrong scope. [Habit](balance/THEMIS-habits.json) decided 1,412 of 4,756 choices in a separate 300-campaign run. The roster remains the part to teach.
 
-## Which part of a reply is hard to see?
-
-On seed zero the habit still resolves 1,346 of 4,440 automatic decisions. A simpler forecast on the new boards gets the home total right on all 240 replies but the exact order on 205. Of 35 misses, eight use the wrong verb and 27 have the right verb at the wrong scope. The earlier sample had 13 and 24 respectively. Teach the inherited number alongside the verb.
-
-At the first sitting on seed zero, Transfer 1 and Transfer 2 leave identical water and reserve. North writes Transfer 1 after the former and Relief 1 after the latter. Show the crew returning to its ward, the roster available to North and the inherited work separately. The two drafts change both the ceiling and the inherited order, so this example illustrates their combined effect.
-
-Compare the [blind cases](../FORECAST.md) with the [optional roster table](../AID.md) on alternating cases. Swap the assignment across participants. Record home water, reserve, inherited verb and inherited scope separately before showing the key.
-
-[Exact counts](balance/THEMIS-exact.json) · [Surge groups](balance/THEMIS-surges.json) · [Chair habits](balance/THEMIS-habits.json) · [Reply comparison](balance/THEMIS-predictions.json) · [How to reproduce](../BALANCE.md)
+Start by placing two crew markers on the incoming order. When a draft sends one away, demonstrate which of South’s options disappears. Ask the player to predict the number of shifts before asking about water. [The blind forecast](../FORECAST.md) measures exact orders. [The motive exercise](../READING.md) tests whether two past decisions help distinguish a chair who keeps crews from one who releases them. The first example can produce identical water and reserves with different inherited rosters. Neither exercise has human results yet.

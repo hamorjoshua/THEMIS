@@ -60,6 +60,8 @@ The newsroom gives the clearest reason for a rule to pass through three hands. O
 
 *Round 1 · comparing two drafts · static preview*
 
+The earlier illustration predates the two-shift founding order. Check live forecasts against the updated cards.
+
 <img src="docs/portrait-study.png" alt="Levy 3 earns six coverage at settlement. A standing levy and two inherited relief orders carry into the next round." width="400">
 
 Levy 3 earns six coverage at settlement. A standing levy and two inherited relief orders carry into the next round.
@@ -84,11 +86,11 @@ Label the draft “2 shifts each sitting · North may roster up to 2.” For the
 
 In the opening, Relief 2 clears both of your wards. North spends the last reserve and opens a sluice. South orders Relief 1 on a tie. With no pumps to spare, its new order does nothing today, yet you inherit it tomorrow. Three wards earn coverage, B, E and F.
 
-Levy 3 leaves water at home and spends one authority. It enables two large relief orders, earns all six coverage points and recovers the authority at close.
+Levy 3 leaves water at home and spends one authority. North takes three shifts, South one. The round earns all six coverage points and recovers the authority at close.
 
 ### Let the cheerful result trouble you
 
-The levy will return as standing procedure. Two relief orders are waiting to replace it in turn. The result sheet should linger on those three documents after the coverage tally disappears. The future consequence is more interesting than a congratulatory animation.
+The levy will return as standing procedure. Only North’s three-shift order will replace it. South leaves one crew available. The result sheet should linger on those three documents after the coverage tally disappears. The future consequence is more interesting than a congratulatory animation.
 
 ### Make time intelligible
 
@@ -100,11 +102,15 @@ One decree can run this sitting, in each rival’s sitting and later as standing
 
 When Central drafts one shift on a two-shift roster, return the spare crew to its ward pump. Leave one open line on North’s next duty sheet. Keep the shifts already promised to inherited orders attached to their paper. Only Central can recall a released crew, for one authority per additional shift. Show who would come off ward duty and the new authority balance before signing.
 
-Try Transfer 1 and Transfer 2 at the first sitting of seed zero. Both leave **6, 2, 0, 1, 3, 2** water and four reserve in Central’s wake. North goes on to write Transfer 1 in the first branch and Relief 1 in the second. The second shift also travels with the inherited order. Let the player inspect that separate effect. Ask them to name the available shifts and the verb South will inherit.
+Try Transfer 1 and Transfer 2 at the first sitting of seed zero. Both leave **6, 2, 0, 1, 1, 2** water and three reserve in Central’s wake. North goes on to write Transfer 1 in the first branch and Levy 1 in the second. The second shift also travels with the inherited order. Let the player inspect that separate effect. Ask them to name the available shifts and the verb South will inherit.
 
 For [blind forecasts](FORECAST.md), alternate cases with and without the [roster table](AID.md). Record water, verb and scope as separate answers.
 
 > With the next chair restricted to one, ask whether a broad order already in the queue still runs in full. Then ask which wards it serves.
+
+### What a crew costs
+
+Use the [motive trial](rival.html) to compare two chiefs who achieve the same water levels. Show each crew as a line that travels from North’s order to South’s blank form. Let the player draft the longer option first and release a crew. The extra space on South’s order should close at that moment. Ask which future intervention is now unaffordable before showing the answer.
 
 ### Before South signs
 

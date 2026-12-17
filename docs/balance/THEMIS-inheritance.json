@@ -17,66 +17,66 @@
   "comparisons": [
     {
       "old": "L1",
-      "recent": "L1",
+      "recent": "L2",
       "wins": 0,
       "illegal": 33,
       "losses": 447
     },
     {
       "old": "L1",
-      "recent": "R1",
-      "wins": 176,
-      "illegal": 33,
-      "losses": 271
+      "recent": "R2",
+      "wins": 269,
+      "illegal": 0,
+      "losses": 211
     },
     {
       "old": "L1",
-      "recent": "T1",
+      "recent": "T2",
+      "wins": 88,
+      "illegal": 35,
+      "losses": 357
+    },
+    {
+      "old": "R1",
+      "recent": "L2",
       "wins": 55,
-      "illegal": 21,
-      "losses": 404
+      "illegal": 19,
+      "losses": 406
     },
     {
       "old": "R1",
-      "recent": "L1",
-      "wins": 103,
-      "illegal": 21,
-      "losses": 356
+      "recent": "R2",
+      "wins": 251,
+      "illegal": 29,
+      "losses": 200
     },
     {
       "old": "R1",
-      "recent": "R1",
-      "wins": 262,
-      "illegal": 5,
-      "losses": 213
-    },
-    {
-      "old": "R1",
-      "recent": "T1",
-      "wins": 135,
-      "illegal": 38,
-      "losses": 307
+      "recent": "T2",
+      "wins": 88,
+      "illegal": 35,
+      "losses": 357
     },
     {
       "old": "T1",
-      "recent": "L1",
+      "recent": "L2",
       "wins": 0,
       "illegal": 25,
       "losses": 455
     },
     {
       "old": "T1",
-      "recent": "R1",
-      "wins": 182,
-      "illegal": 10,
-      "losses": 288
+      "recent": "R2",
+      "wins": 195,
+      "illegal": 5,
+      "losses": 280
     },
     {
       "old": "T1",
-      "recent": "T1",
-      "wins": 80,
-      "illegal": 31,
-      "losses": 369
+      "recent": "T2",
+      "wins": 45,
+      "illegal": 35,
+      "losses": 400
     }
   ]
 }
