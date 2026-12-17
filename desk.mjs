@@ -141,9 +141,41 @@ function start(seed,session=null) {
   worker.postMessage({seed});
 }
 
+// Keep the four readings on the same scale, even when a surge exceeds the staff.
+function gauge(value){
+  const zone=value>=5?'danger':value<=1?'low':'';
+  return `<td class="${zone}"><i aria-hidden="true" style="--height:${Math.min(100,value*12.5)}%"></i>${value}</td>`;
+}
+
+function wallboard(preview,water){
+  const stages=preview
+    ? [['Now',state.p],['Arrivals',water.arrivals],['Writs',water.inherited],['Central',preview.next.p]]
+    : [['Final',state.p]];
+  const districts=['North','Central','South'];
+  return '<thead><tr><th>Ward</th>'+stages.map(([title])=>'<th scope="col">'+title+'</th>').join('')+
+    '</tr></thead><tbody>'+[...wards].map((ward,i)=>
+      `<tr><th scope="row">${ward} · ${districts[i>>1]}</th>${stages.map(([,values])=>gauge(values[i])).join('')}</tr>`
+    ).join('')+'</tbody>';
+}
+
+function writs(){
+  const standing=state.left?label(state.standing)+' · '+state.left+' sitting'+(state.left===1?'':'s')+' left':'none';
+  const queue=[state.old,state.recent,draft];
+  const chits=queue.map((order,i)=>{
+    const expiry=['after Central','after North','after South'][i];
+    const duty=order[1]==='3'?' Then 1 shift for up to 6 sittings.':'';
+    return `<div><small>${['Oldest','Newer','Your draft'][i]}</small>
+      <b>${label(order)}</b><span>${i===2?'Central':'Writ'}</span>
+      <small>Retires ${expiry}.${duty}</small></div>`;
+  }).join('');
+  return `<div class="line"><b>Orders in force →</b><small>Standing · ${standing}</small></div>
+    <div class="rail">${chits}</div>`;
+}
+
 function render() {
   const finished=state.lost || round>horizon;
-  const preview=finished?null:forecast(state,draft,round,board.scenario);
+  const water={};
+  const preview=finished?null:forecast(state,draft,round,board.scenario,(phase,levels)=>water[phase]=levels);
   const result=preview?.next??state;
   const calendar=board.scenario.extra.map(row=>row.map(i=>wards[i]).join(' '));
   el('rematch').hidden=true;
@@ -151,18 +183,14 @@ function render() {
   if(trial)el('advance').textContent=trial.attempts.length?'Compare both campaigns':'Record and play second calendar';
   const prefix=trial?'Pair '+(trial.attempts.length+1)+' / 2 · ':'';
   el('round').innerHTML='<strong>'+prefix+'Seed '+board.seed+' · '+(finished?'Final':'Round '+round+' / '+horizon)+'</strong>'+
-    (finished?'':'<small>Surge '+calendar[round-1]+'</small>');
+    (finished?'':'<small>+1 all · +3 to '+calendar[round-1]+'</small>');
   el('surges').innerHTML=calendar.map((row,i)=>
     '<li class="'+(i+1===round?'current':'')+'">'+row+'</li>').join('');
-  const change=(a,b)=>finished?String(b):a+' → '+b;
-  const levels=(title,values)=>'<tr><th scope="row">'+title+'</th>'+
-    values.map(value=>'<td class="'+(value>1?'miss':'')+'">'+value+'</td>').join('')+'</tr>';
-  el('water').innerHTML='<tr><th>Water</th>'+[...wards].map(ward=>'<th scope="col">'+ward+'</th>').join('')+'</tr>'+
-    (finished?'':levels('Now',state.p))+levels(finished?'Final':'Central',result.p);
-  el('resources').innerHTML=['reserve','authority','coverage'].map(key=>
-    '<span>'+key[0].toUpperCase()+key.slice(1)+' '+(key==='coverage'?state[key]:change(state[key],result[key]))+'</span>').join('');
-  el('inherited').textContent=(state.left?'Standing '+state.standing+' ('+state.left+' left) · ':'')+
-    'Inherited '+state.old+' then '+state.recent+' · '+shifts(state.ceiling)+' free';
+  el('water').innerHTML=wallboard(preview,water);
+  el('resources').innerHTML=`<div>Coverage<b>${state.coverage} / 71</b></div>
+    <div>Authority<b>${state.authority} / 10</b></div>
+    <div>Reserve<b class="reserve">${state.reserve} / 9</b></div>`;
+  el('inherited').innerHTML=finished?'':writs();
   el('draft').hidden=finished;
   el('finish').textContent='';
   el('last').hidden=!signed.length;
@@ -195,7 +223,16 @@ function render() {
     button.setAttribute('aria-pressed',String(draft.includes(button.value)));
     button.disabled=!legal.some(order=>order.includes(button.value));
   }
-  el('cost').textContent='Central only · cost '+preview.cost+' authority · North may call '+shifts(Number(draft[1]))+'.';
+  // A pass is illegal. Compare the other verb at exactly the same staffing cost.
+  const other=(draft[0]==='L'?'R':'L')+draft[1];
+  const alt=forecast(state,other,round,board.scenario).next;
+  const floods=s=>s.p.filter(n=>n>=5).length;
+  el('alternative').innerHTML=`<b>With ${label(other)} instead</b> · Central leaves ${alt.reserve} reserve and ${floods(alt)} ward${floods(alt)===1?'':'s'} at 5+. North and South act before scoring.`;
+  el('limit').textContent=shifts(state.ceiling)+' free';
+  el('deltas').innerHTML=`<div>Wards at 5+<b>${floods(result)}</b>was ${floods(state)}</div>
+    <div>Authority<b>${result.authority}</b>cost ${preview.cost}</div>
+    <div>Reserve<b>${result.reserve}</b>was ${state.reserve}</div>`;
+  el('cost').textContent='After Central · North can call up to '+shifts(Number(draft[1]))+'.';
   el('sign').textContent='Sign '+label(draft);
 
 }

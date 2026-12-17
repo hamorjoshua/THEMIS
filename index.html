@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Until Further Notice · THEMIS</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="desk.css">
@@ -11,29 +11,35 @@
 <body>
 <main>
   <header>
-    <div><small>Central relief board</small><h1>Until Further Notice</h1></div>
+    <div><small>Water Board · Central</small><h1>Until Further Notice</h1></div>
     <button id="choose" aria-haspopup="dialog">Calendars</button>
   </header>
   <p id="loading" role="status">Verifying the calendar…</p>
   <section id="desk" hidden>
     <div class="line" id="round" tabindex="-1"></div>
+    <div id="resources" class="stats"></div>
     <div class="paper">
       <table id="water" aria-label="Ward water levels"></table>
-      <div class="line" id="resources"></div>
+      <div class="key">0–1 earns coverage at close &nbsp; / &nbsp; <b>5+ costs authority</b></div>
     </div>
-    <p id="inherited"></p>
+    <section id="inherited" aria-label="Orders in force"></section>
     <section id="draft">
+      <p id="alternative" class="counter"></p>
+      <div class="clipboard">
+      <div class="line"><h2>Central ordinance</h2><span id="limit"></span></div>
       <div role="group" aria-label="New Central order" class="buttons" id="verb">
-        <button value="L">Levy</button><button value="R">Relief</button>
+        <button value="L">Levy<small>+2 reserve · +1 outside</small></button><button value="R">Relief<small>−1 reserve · pump 2</small></button>
       </div>
       <div role="group" aria-label="Shifts on the new order" class="buttons" id="scope">
         <button value="1">1 shift</button><button value="2">2 shifts</button><button value="3">3 shifts</button>
       </div>
       <div id="prediction" aria-live="polite">
+        <div id="deltas" class="stats"></div>
         <p id="cost"></p>
 
       </div>
       <button id="sign" class="primary"></button>
+      </div>
     </section>
     <section id="last" hidden><h2>Last signed round</h2><div id="replies"></div></section>
     <p id="finish" role="status"></p>
