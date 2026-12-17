@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Until Further Notice · THEMIS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="desk.css">
+  <script type="module" src="desk.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><small>Central relief board</small><h1>Until Further Notice</h1></div>
+    <button id="choose" aria-haspopup="dialog">Calendars</button>
+  </header>
+  <p id="loading" role="status">Verifying the calendar…</p>
+  <section id="desk" hidden>
+    <div class="line" id="round" tabindex="-1"></div>
+    <div class="paper">
+      <table id="water" aria-label="Ward water levels"></table>
+      <div class="line" id="resources"></div>
+    </div>
+    <p id="inherited"></p>
+    <section id="draft">
+      <div role="group" aria-label="New Central order" class="buttons" id="verb">
+        <button value="L">Levy</button><button value="R">Relief</button><button value="T">Transfer</button>
+      </div>
+      <div role="group" aria-label="Shifts on the new order" class="buttons" id="scope">
+        <button value="1">1 shift</button><button value="2">2 shifts</button><button value="3">3 shifts</button>
+      </div>
+      <div id="prediction" aria-live="polite">
+        <p id="cost"></p>
+        <div id="replies"></div>
+      </div>
+      <button id="sign" class="primary"></button>
+    </section>
+    <p id="finish" role="status"></p>
+    <details>
+      <summary>Standing orders and surge calendar</summary>
+      <p>Each round adds one water to every ward and three more to the listed wards.</p>
+      <ol id="surges"></ol>
+      <p>Central, North and South each run standing duty, the two inherited orders and their own draft in order. A three-shift order becomes standing duty for six sittings on retirement, replacing any previous duty.</p>
+      <p>Levy adds water outside and builds reserves. Relief spends reserves to pump water. Transfer moves home water outside. North serves A and B, Central C and D, South E and F.</p>
+      <p>At close, each ward at 0 or 1 earns one coverage. Each ward at 5 or more costs one authority. If all wards are at 2 or below, regain one authority.</p>
+      <p>Standard requires at least 70 coverage, 5 authority and every ward at 2 or below after round 12.</p>
+    </details>
+    <p id="counts" role="status"></p>
+  </section>
+  <dialog id="picker" aria-labelledby="pickerTitle">
+    <div class="line"><h2 id="pickerTitle">Choose a calendar</h2><button id="cancel">Close</button></div>
+    <form id="select">
+      <p>Choose a range to compare calendars. Each route counts one sequence of 12 orders that wins on Standard.</p>
+      <label for="band">Winning routes</label>
+      <select id="band"></select>
+      <label for="calendar">Calendar and exact route count</label>
+      <select id="calendar"></select>
+      <label for="seed">Or enter a seed from 0 to 809999</label>
+      <input id="seed" type="number" min="0" max="809999" required inputmode="numeric">
+      <p id="error" role="alert"></p>
+      <button class="primary" type="submit">Start a new campaign</button>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>
