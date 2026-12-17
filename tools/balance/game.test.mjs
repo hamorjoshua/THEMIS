@@ -39,12 +39,59 @@ test('first settlement and inheritance',()=>{
   const a=play(['L3']),b=play(['R2']);
   assert.deepEqual(a.p,[0,1,0,0,0,0]);
   assert.deepEqual([a.left,a.standing,a.authority,a.coverage],[6,'L1',10,6]);
-  assert.deepEqual([b.p,b.reserve,b.coverage],[[2,2,2,2,0,0],2,2]);
+  assert.deepEqual([b.p,b.reserve,b.coverage],[[2,1,2,2,0,0],0,3]);
   assert.deepEqual([a.old,a.recent],['R3','R3']);
 });
 test('fixed orders fail for different reasons and the reference covers all wards',()=>{
   assert.equal(play(Array(12).fill('L2')).coverage,60);
   assert.equal(play(Array(12).fill('L3')).authority,4);
-  assert.equal(replay(Array(12).fill('R2'),z).failed,9);
+  assert.equal(replay(Array(12).fill('R2'),z).failed,4);
   assert.equal(play(g.references[0]).coverage,72);
+});
+
+test('a last-place tie reflects the chair, even when both verbs would stall',()=>{
+  // Two inherited transfers do nothing. Requisition stalls at capacity. No water needs pumping.
+  const start={...g.initial(),p:[0,0,0,0,0,0],reserve:9,old:'T1',recent:'T1',ceiling:1};
+  for (const [actor,winner] of [[0,'L1'],[2,'R1']]) {
+    const seen=[];
+    const after=g.rival(start,actor,e=>seen.push(e));
+    assert.equal(seen[0].reason,'habit');
+    assert.equal(seen[0].decisive,6);
+    assert.equal(after.recent,winner);
+    assert.equal(after.reserve,9);
+  }
+});
+test('North can relieve and South favors relief in the opening tie',()=>{
+  const start={...g.initial(),old:'T1',recent:'T1',ceiling:1};
+  const north={...start,p:[3,3,3,3,3,3],reserve:4};
+  assert.equal(g.rival(north,0).recent,'R1');
+  const trace=[];
+  g.step(g.initial(),'R2',1,z,e=>trace.push(e));
+  assert.deepEqual(trace.map(x=>x.action),['T2','R1']);
+  assert.equal(trace[1].runnerUp,'L1');
+});
+test('the original order retires just before its author returns',()=>{
+  const u=g.sitting(g.initial(),1,'L3');
+  const v=g.sitting(u,0,'R1');
+  assert.equal(v.old,'L3');
+  assert.equal(v.ceiling,1);
+  const w=g.sitting(v,2,'R1');
+  assert.deepEqual([w.old,w.recent,w.standing,w.left],['R1','R1','L1',6]);
+  let s=w;
+  for(let j=0;j<6;j++) {
+    s=g.sitting(s,[1,0,2][j%3],'R1');
+    assert.equal(s.left,5-j);
+  }
+  assert.equal(s.standing,'');
+});
+test('a narrow roster limits only the next new order',()=>{
+  const s={...g.initial(),p:[1,2,5,3,1,2],reserve:6,old:'R3',recent:'T1',ceiling:1};
+  const a=g.sitting(s,1,'T1');
+  assert.equal(a.reserve,3);
+  assert.equal(g.sitting(s,1,'L3').authority,8);
+  assert(!g.orders({...s,authority:2}).includes('L3'));
+});
+test('the previous winning script is a losing regression case',()=>{
+  const v=g.verdict(play('L3 L1 R3 T1 T2 L3 L3 L3 L2 R2 R3 R3'.split(' ')));
+  assert.deepEqual(v,{win:false,coverage:61,authority:6,worst:5});
 });

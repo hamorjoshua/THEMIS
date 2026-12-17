@@ -1,7 +1,7 @@
 {
   "game": "THEMIS",
   "plan": [
-    "R3",
+    "L2",
     "L3",
     "R3",
     "R2",
@@ -9,18 +9,18 @@
     "R3",
     "R2",
     "R2",
+    "R3",
     "R2",
     "R2",
-    "L3",
-    "L2"
+    "R3"
   ],
   "progress": [
-    40
+    48
   ],
   "training": 48,
   "heldOut": 24,
-  "heldOutWins": 20,
+  "heldOutWins": 24,
   "heldOutIllegal": 0,
   "total": 72,
-  "totalWins": 60
+  "totalWins": 72
 }

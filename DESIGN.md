@@ -48,11 +48,11 @@ At the beginning of round `r`, add one pressure to every sector. Then add three 
 | 5–8 | E, A | F, B | A, C | B, D |
 | 9–12 | C, E, A | D, F, B | E, A, C | F, B, D |
 
-The first four rounds isolate local crises. The next four create competing needs. In the final four every pair has a simultaneous claim. Show this calendar from the opening. The uncertainty comes from the player's future actions.
+The first four rounds isolate local crises. The next four create competing needs. In the final four each pair receives a surge at the same time. Show this calendar from the opening. The uncertainty comes from the player's future actions.
 
 ## 3. What a decision contains
 
-Choose one verb and a scope of 1, 2 or 3. Scope is the number of repetitions each time this power runs. Choose the targets afresh on every repetition. The next body's ceiling is exactly the scope just chosen, even if the action achieved nothing.
+Choose one verb and a scope of 1, 2 or 3. In the flood setting this is the duty roster. Each shift authorizes one attempt, and the size of this roster limits the next chair’s new order. Scope is the number of repetitions each time this power runs. Choose the targets afresh on every repetition. The next body's ceiling is exactly the scope just chosen, even if the action achieved nothing.
 
 - A scope of **1** restricts the next body to a single repetition.
 - A scope of **2** permits either one or two repetitions.
@@ -87,7 +87,9 @@ Resolve a sitting with an isolated copy of the opening state.
 5. If the retired entry had scope 3, place its verb in the standing position at scope 1 with six future sittings remaining. Replace any surviving standing entry, including one with the same verb. The replacement first runs at the **next** sitting.
 6. Set the next ceiling to the scope of the new decision. Record a receipt for every effect, including stalls, beneficiaries and resource deltas.
 
-A power authored by U therefore runs under U, V and W. If exceptional, it can run again under U at the opening of the next round. An exceptional decision by V may subsequently replace it, even when U would have preferred the old one to last.
+**An order stands until its author returns to the chair.** U’s order runs under U, V and W, retiring at the end of W’s sitting just before U returns. V’s runs under V, W and U across the round boundary. W’s runs under W, U and V. The two initial entries retire in the first and second sittings.
+
+Full mobilisation (scope 3) leaves a standing procedure on retirement. It begins with one shift on the author’s return. Six sittings mean two full rotations if a later procedure does not replace it first. An unsuccessful shift still uses a sitting of the term.
 
 ## 6. Predictable institutional behavior
 
@@ -97,11 +99,12 @@ For each automatic sitting, enumerate every allowed verb and level. Simulate the
 |---|---|---|
 | 1 | Count of home sectors at 5 or higher | Same |
 | 2 | Total home pressure | Same |
-| 3 | Highest home pressure | Same |
-| 4 | Count of all sectors at 5 or higher | Same |
-| 5 | Shortfall below 3 reserve, floored at zero | Highest pressure anywhere |
-| 6 | Lower scope | Lower scope |
-| 7 | Verb order L, R, T | Verb order L, R, T |
+| 3 | Count of all sectors at 5 or higher | Same |
+| 4 | Shortfall below 3 reserve, floored at zero | Highest pressure anywhere |
+| 5 | Lower scope | Lower scope |
+| 6 | North prefers Levy, then Relief, then Transfer | South prefers Relief, then Levy, then Transfer |
+
+A habit settles a tie only after the five earlier criteria. North stockpiles. South pumps. The shared sector-letter tie rule for choosing a target remains in force.
 
 Commit the winning candidate exactly once. Neither body examines a future sitting. Their short horizon allows the player to anticipate a choice they would never make on behalf of the whole system. Log the first criterion that distinguished the chosen action from its nearest alternative.
 
@@ -121,12 +124,12 @@ Round 1 begins after arrivals at `[6,1,2,3,1,2]` with 3 reserve. Compare two way
 |---|---|---|---:|---|
 | Direct relief | U plays R2 | 6, 2, 0, 0, 1, 2 | 2 | R1 R2 |
 | | V plays T2 | 0, 0, 2, 2, 1, 2 | 0 | R2 T2 |
-| | W plays L1 | 2, 2, 2, 2, 0, 0 | 2 | T2 L1 |
+| | W plays R1 | 2, 1, 2, 2, 0, 0 | 0 | T2 R1 |
 | Exceptional levy | U plays L3 | 6, 3, 2, 1, 3, 2 | 9 | R1 L3 |
 | | V plays R3 | 0, 1, 2, 2, 3, 2 | 6 | L3 R3 |
 | | W plays R3 | 0, 1, 0, 0, 0, 0 | 3 | R3 R3 |
 
-R2 clears U's home pair immediately. After V and W use the inherited powers, the system earns two coverage and carries a ceiling of 1. L3 costs one authority up front. It earns six coverage and recovers that authority at settlement. A standing levy with six uses remains. Both inherited relief powers will also enter the standing position in turn.
+R2 clears U's home pair immediately. V exhausts the reserve. W chooses R1 on habit. Its new shift stalls, yet the next chair inherits R1. The system earns three coverage and carries a ceiling of 1. L3 costs one authority up front. It earns six coverage and recovers that authority at settlement. A standing levy with six uses remains. Both inherited relief powers will also enter the standing position in turn.
 
 ### Full-campaign fixtures
 
@@ -134,11 +137,11 @@ Use one U decision per round, reading left to right. Automatic replies always us
 
 | Rounds | U decisions | Cumulative coverage | Closing authority | Reserve |
 |---|---|---:|---:|---:|
-| 1–4 | L3 L1 R3 T1 | 24 | 10 | 7 |
-| 5–8 | T2 L3 L3 L3 | 48 | 10 | 7 |
-| 9–12 | L2 R2 R3 R3 | 72 | 10 | 2 |
+| 1–4 | L3 T2 T1 R2 | 24 | 10 | 4 |
+| 5–8 | L3 R3 L3 L2 | 48 | 10 | 5 |
+| 9–12 | L3 R3 R3 R2 | 72 | 10 | 3 |
 
-This line ends with all pressure cleared, queue L2 R2, ceiling 2 and a standing R1 with six sittings left. Repeating L2 instead earns 60 coverage and misses the target. Repeating L3 earns 65 but finishes with only 4 authority. Repeating R2 reaches zero authority at the ninth settlement. These fixtures exercise distinct routes to failure. Keep solution sequences in developer tests.
+This line ends with all pressure cleared, queue L2 R2, ceiling 2 and a standing R1 with three sittings left. Repeating L2 instead earns 60 coverage and misses the target. Repeating L3 earns 65 but finishes with only 4 authority. Repeating R2 reaches zero authority at the fourth settlement. These fixtures exercise distinct routes to failure. Keep solution sequences in developer tests.
 
 ## 9. Portrait interaction and explanation
 
@@ -157,7 +160,7 @@ Save round, pressure vector, reserve, authority, cumulative and per-sector cover
 3. Build the phone planner and inherited-action trace. Verify that previewing every candidate in reverse order changes neither the result nor the log.
 4. Compare fixed decisions, greedy immediate relief, maximizing one-round coverage and a planner looking two rounds ahead. Measure how often the preferred decision changes after the replies, the sector distribution of coverage and the fraction of authority spent on overrides.
 
-**Optional rule experiment.** Vary the starting queue and standing duration separately to isolate their effects on inheritance.
+**Replayability check.** One fixed plan wins all 72 current calendars. Varying the opening pair alone still allows 600 wins in 648 trials. Treat this catalog as a test set. Varying the final surge groups defeats that plan on 168 of 720 calendars, all solvable. Before releasing scenarios, run a new fixed-plan search against those groups and compare winning openings. Keep the two-rotation standing term and current targets fixed for that test. See [the measurements](BALANCE.md).
 
 ### Longer campaign experiment
 

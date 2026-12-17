@@ -1,6 +1,9 @@
 // One decision resolves an entire round. Positions are stored just before arrivals.
 export const game = 'THEMIS', horizon = 12, checkpoint = 1;
-export const references = ['L3 L1 R3 T1 T2 L3 L3 L3 L2 R2 R3 R3'.split(' ')];
+export const references = ['L3 T2 T1 R2 L3 R3 L3 L2 L3 R3 R3 R2'.split(' ')];
+export const rulesVersion = 2;
+export const criteria = ['home flooding', 'home water', 'city flooding', 'chair objective', 'short roster', 'habit'];
+const habits = {0:'LRT', 2:'RLT'}; // North stockpiles. South pumps. Transfer is last for both.
 const verbs = ['L', 'R', 'T'];
 const choices = verbs.flatMap(v => [v+'1', v+'2', v+'3']);
 const home = [[0,1],[2,3],[4,5]];
@@ -76,27 +79,27 @@ function compare(a,b) {
   for (let i=0;i<a.length;i++) if (a[i]!==b[i]) return a[i]-b[i];
   return 0;
 }
-function rival(s,actor,observe) {
+export function rival(s,actor,observe) {
   const candidates = [];
   for (const action of choices) {
     if (+action[1] > s.ceiling) continue;
     const after = sitting(s,actor,action);
     const p = after.p, a = p[2*actor], b = p[2*actor+1];
-    const key = [+(a>=5) + +(b>=5),a+b,Math.max(a,b),p.filter(x=>x>=5).length,
+    const key = [+(a>=5) + +(b>=5),a+b,p.filter(x=>x>=5).length,
       actor===0 ? Math.max(0,3-after.reserve) : Math.max(...p),
-      +action[1],verbs.indexOf(action[0])];
+      +action[1],habits[actor].indexOf(action[0])];
     candidates.push({action,after,key});
   }
   candidates.sort((a,b)=>compare(a.key,b.key));
   const best = candidates[0];
   if (observe) {
     // Simplified predictor can see home pressure and the two tie-breaks only.
-    const short = x => [x.key[0],x.key[1],x.key[2],x.key[5],x.key[6]];
+    const short = x => [x.key[0],x.key[1],x.key[4],x.key[5]];
     const alt = candidates.slice().sort((a,b)=>compare(short(a),short(b)))[0];
     const decisive = best.key.findIndex((x,i)=>x!==candidates[1].key[i])+1;
     const result = x => ({pressure:x.after.p, reserve:x.after.reserve});
     observe({actor:actor===0?'V':'W',before:s,legal:candidates.map(x=>x.action).sort(),
-      action:best.action, guess:alt.action, actual:result(best), predicted:result(alt), decisive});
+      action:best.action, guess:alt.action, actual:result(best), predicted:result(alt), decisive, reason:criteria[decisive-1], runnerUp:candidates[1].action});
   }
   return best.after;
 }

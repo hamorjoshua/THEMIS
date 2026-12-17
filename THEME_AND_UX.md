@@ -2,7 +2,7 @@
 
 Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **Until Further Notice** is the recommended direction for a first prototype. The setting and title remain open.
 
-[Full five-game study](docs/Five-Games-Theme-and-Interface-Studies.pdf) · THEMIS occupies pages 13–17.
+[Original five-game study · earlier terminology and rules](docs/Five-Games-Theme-and-Interface-Studies.pdf) · THEMIS occupies pages 13–17.
 
 ## 1. Until Further Notice
 
@@ -10,15 +10,29 @@ Five candidate settings for the [mechanics in DESIGN.md](DESIGN.md). **Until Fur
 
 **Your role** · Chair for the central wards on a rotating relief board
 
-A flood has divided the city into three administrations. Each has two wards and a turn in the chair. The last two orders must be carried out afresh by each incoming chair, who decides what counts as local business.
+A flood has divided the city into three administrations. You chair Central for wards C and D. North speaks for A and B, South for E and F. Every new chair must run the two inherited orders in its own wards first where the verb allows. The author’s seal stays on the paper.
 
-Call up labor from outside your wards, send crews to clear a queue, or reassign claims to another office. A narrowly drawn order binds the next chair. An extraordinary one can survive as standing procedure long after its author has left the room.
+Read the number on a ward as its **water level**. Levels 0 and 1 earn coverage at the close. At 5 or more the ward is flooding. Every ward still flooding at close costs one authority. When all six finish at 2 or below, recover one authority.
 
-Every chair acts reasonably for its own constituents. Once its own wards are clear, North wants a reserve of workers. South fears the largest queue anywhere. Their motives explain why the same document produces such different results.
+| One shift | What the chair orders |
+|---|---|
+| Transfer | Open a sluice from the highest home ward to the lowest outside ward. If the home level is higher, move up to two water at no cost. All four outside wards are connected. |
+| Relief | Spend one unit of reserve on pumps and sandbags. Lower the highest home level by up to two. If both home wards are dry, help the highest outside ward. With no reserve or no water, the shift stalls. |
+| Levy | Requisition pumps from the driest outside ward. Its water rises by one and the reserve gains two, up to nine. At eight only one fits. At nine leave the pumps where they are. |
+
+### The duty roster
+
+An order allocates one, two or three crew shifts each time it runs. The next chair takes the same roster into its sitting. It can put fewer shifts on its new order. Only Central can declare an emergency and add shifts, paying one authority per extra shift and keeping at least one. Older orders have their own assigned crews.
+
+**An order stands until its author returns to the chair.** A Central order runs under Central, North and South. It retires just before Central sits again. Full mobilisation, three shifts, then becomes standing procedure. It runs first at one shift for up to two rotations, six sittings. A later mobilisation replaces it on retirement.
+
+### What the chairs do when they are indifferent
+
+Both protect their home wards and try to keep the city from flooding. North wants three units in reserve. South watches the highest water mark in the city. When those priorities and the shorter roster still leave a tie, North prefers Levy and South prefers Relief. Both leave Transfer until last. Show the habit only when it actually decides the order. “North is stockpiling again.”
 
 **Visual language** · Carbon paper, black type and a vermilion stamp. Give each order a serial number. The reader should recognize a familiar order in an unfamiliar hand.
 
-> “The temporary provision has been extended in order to dispose of the work created by its first extension.”
+> “South signed the order. The pumps are in North this morning.”
 
 ## Four other settings
 
@@ -40,7 +54,7 @@ Three branches of a federation take turns administering a common strike fund. Ea
 
 ### When to choose Late Edition
 
-The newsroom gives the clearest reason for a rule to pass through three hands. One editor’s deadline becomes the next editor’s working conditions. I’d keep the flood for the uncomfortable question of which neighborhoods should have to wait.
+The newsroom gives the clearest reason for a rule to pass through three hands. One editor’s deadline becomes the next editor’s working conditions. The flood makes another cost visible. One ward’s dry street may be the reason another is under water.
 
 ## Portrait study · Who will use the order?
 
@@ -60,15 +74,17 @@ Resolve the draft privately and show the six wards after the final chair acts. O
 
 Every entry has an author’s stamp and a verb. When North executes a Central relief order, retain the stamp and move the underline to North’s wards. A player has to see that a rival is exercising the very power they just created. Keep a separate slot for the standing rule.
 
-### Scope needs two labels
+### One roster, two consequences
 
-Put “Runs twice” and “North may order up to two” next to the scope choice. For level three add the standing term measured in sittings. An inherited level three still runs three times after a narrow ruling. Dim only the choices the next chair has lost.
+Label the draft “2 shifts each sitting · North may roster up to 2.” For the third shift, print the emergency price and show when standing duty begins. Dim only the choices lost to the next chair. Leave three marks beside any inherited three-shift order. A rule already in force keeps its crews.
 
 ## Relief can leave a worse inheritance
 
 ### Give two defensible readings
 
-In the opening, Relief 2 clears both of your wards. After the other chairs act, only two wards earn coverage. Levy 3 leaves work at home and spends one authority. It enables two large relief orders, earns all six coverage points and recovers the authority at close.
+In the opening, Relief 2 clears both of your wards. North spends the last reserve and opens a sluice. South orders Relief 1 on a tie. With no pumps to spare, its new order does nothing today, yet you inherit it tomorrow. Three wards earn coverage, B, E and F.
+
+Levy 3 leaves water at home and spends one authority. It enables two large relief orders, earns all six coverage points and recovers the authority at close.
 
 ### Let the cheerful result trouble you
 
@@ -81,6 +97,10 @@ One decree can run this sitting, in each rival’s sitting and later as standing
 ## First playtest
 
 > With the next chair restricted to one, ask whether a broad order already in the queue still runs in full. Then ask which wards it serves.
+
+### Before South signs
+
+Show the empty reserve after North’s response to Relief 2. Ask what South signs, whether it moves any water and which order Central will receive. Score those answers separately. Use the [blind cases](FORECAST.md) before revealing any chair’s reasoning.
 
 ### Before the first order
 
