@@ -311,7 +311,7 @@ function render() {
   if(incoming.length){
     el('round').querySelector('small').textContent+=' · Next +3 '+incoming.map(i=>wards[i]).join(' ');
   }
-  guide.update({turn:round,flow,low:state.p.findIndex(n=>n<=1),cost:preview.cost,left:state.left,surge});
+  guide.update({turn:round,flow,high:water.arrivals.findIndex(n=>n>=4),cost:preview.cost,left:state.left,surge});
   el('reading').textContent='Central · '+label(row.order)+' → '+describe(row);
   el('typed').textContent='Writ '+String(round).padStart(2,'0')+' · '+label(draft);
   el('undo').disabled=!edits.length;
