@@ -2,11 +2,11 @@
 
 Serve the checkout with `python3 -m http.server 3000` and open [the game](http://localhost:3000/).
 
-Choose Levy or Relief and a shift count. The gauges show water before arrivals, after arrivals, after inherited orders and at the end of Central's sitting. The comparison uses the other verb with the same shift count. **Sign** resolves North, South and the close. **Calendars** accepts seeds from 0 to 359999. Grouping the 48 development calendars runs locally on request and may take a minute. Choose a comparable pair to rate and replay. Progress lives in the tab.
+Choose Levy or Relief and a shift count. The map shows current water and the level after Central. Select a writ to trace its targets. The water ledger includes arrivals and inherited orders. **File** opens North and South’s envelopes, settles the round and adds both replies to the archive. **Calendars** accepts seeds from 0 to 359999. Grouping the 48 development calendars runs locally on request and may take a minute. Choose a comparable pair to rate and replay. Progress lives in the tab.
 
 With two verbs, four opening writ pairs combine with 90,000 surge schedules. Earlier seed numbers do not identify equivalent campaigns.
 
-[Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · Central’s opening three-shift levy
+[Title screen](docs/title-screen.jpg) · [Portrait board](docs/portrait-board.png) · [Wide board](docs/wide-board.jpg) · Central’s opening three-shift levy
 
 ## Rules and checks
 

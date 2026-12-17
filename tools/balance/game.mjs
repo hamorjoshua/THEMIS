@@ -68,18 +68,22 @@ function apply(s, actor, action) {
   }
 }
 
-export function sitting(input,actor,m,observeWater) {
+export function sitting(input,actor,m,observeWater,observeOrder) {
   if(!choices.includes(m))throw RangeError('Invalid order');
   const s = {...input,p:input.p.slice()};
   s.authority -= Math.max(0,+m[1]-s.ceiling);
   if (s.left) {
     apply(s,actor,s.standing);
+    observeOrder?.(-1,s.standing,s.p.slice());
     if (!--s.left) s.standing = '';
   }
   apply(s,actor,s.old);
+  observeOrder?.(0,s.old,s.p.slice());
   apply(s,actor,s.recent);
+  observeOrder?.(1,s.recent,s.p.slice());
   observeWater?.('inherited',s.p.slice());
   apply(s,actor,m);
+  observeOrder?.(2,m,s.p.slice());
   if (s.old[1]==='3') {
     s.standing = s.old[0]+'1';
     s.left = 6;

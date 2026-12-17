@@ -1,4 +1,5 @@
-import {initial,orders,horizon,verdict,step} from './tools/balance/game.mjs';
+import {play} from './interaction.mjs';
+import {sitting,initial,orders,horizon,verdict,step} from './tools/balance/game.mjs';
 import {forecast,label,shifts,explain} from './tools/balance/forecast.mjs';
 import {match,comparePair} from './tools/balance/pair.mjs';
 import {bandFloor} from './tools/balance/routes.mjs';
@@ -117,7 +118,7 @@ function start(seed,session=null) {
     if(verifying!==worker)return;
     if(data.error)return failed(data.error);
     verifying=null;
-    signed=[];
+    signed=[];archive=[];edits=[];tracing=2;
     submit.disabled=false;
     trial=session;
     plan=[];
@@ -158,20 +159,60 @@ function wallboard(preview,water){
     ).join('')+'</tbody>';
 }
 
-function writs(){
-  const standing=state.left?label(state.standing)+' · '+state.left+' sitting'+(state.left===1?'':'s')+' left':'none';
-  const queue=[state.old,state.recent,draft];
-  const chits=queue.map((order,i)=>{
-    const expiry=['after Central','after North','after South'][i];
-    const duty=order[1]==='3'?' Then 1 shift for up to 6 sittings.':'';
-    return `<div><small>${['Oldest','Newer','Your draft'][i]}</small>
-      <b>${label(order)}</b><span>${i===2?'Central':'Writ'}</span>
-      <small>Ends ${expiry}.${duty}</small></div>`;
-  }).join('');
-  return `<div class="line"><b>Orders in force</b><small>Standing · ${standing}</small></div>
-    <div class="rail">${chits}</div>`;
+let tracing=2,archive=[],edits=[];
+// Read the engine's own boundaries between orders, including idle shifts.
+function trace(input,chair,order){
+  const effects=[];
+  let start=input.p;
+  sitting(input,chair,order,null,(slot,action,levels)=>{
+    const delta=levels.map((v,i)=>v-start[i]);
+    effects.push({slot,order:action,delta});
+    start=levels;
+  });
+  return effects;
 }
-
+const describe=row=>row.delta.map((n,i)=>n?wards[i]+(n>0?' +':' ')+n:'').filter(Boolean).join(', ')||'no flow';
+function writs(){
+  const writ=(order,i)=>`<button data-trace="${i}" aria-pressed="${tracing===i}">
+    <small>${['Oldest','Next','Draft'][i]}</small><b>${label(order)}</b>
+    <small>Ends · ${['Central','North','South'][i]}</small></button>`;
+  const stubs=Array.from({length:6},(_,i)=>`<i class="${i<state.left?'pinned':''}"></i>`).join('');
+  const notice=state.left?`<button data-trace="-1" aria-pressed="${tracing===-1}">
+    Standing · ${label(state.standing)} <span>${stubs}</span> ${state.left} left</button>`:'';
+  return notice+`<div class="queue">${[state.old,state.recent,draft].map(writ).join('')}</div>`;
+}
+function city(levels,alt,row){
+  const blocks=levels.map((n,i)=>{
+    const before=state.p[i], other=alt?.[i];
+    const pct=v=>Math.min(98,10*v);
+    return `<div data-ward="${i}" class="ward ${n>=5?'danger':n<=1?'low':''}"
+       style="left:${i%2?68:6}%;top:${7+Math.floor(i/2)*32}%">
+      <b>${wards[i]} <span>${alt?before+'→':''}${n}</span></b>
+      <div class="wall"><i style="height:${pct(n)}%"></i>
+        ${alt?`<em style="bottom:${pct(other)}%"></em>`:''}</div>
+    </div>`;
+  }).join('');
+  const desks=['North','Central','South'].map((chair,i)=>`
+    <div class="chair" data-chair="${i}" style="top:${i*32+2}%">
+      <i></i>${i!==1&&alt?'<em></em>':''}<b>${chair}</b>
+    </div>`).join('');
+  const routes=row?.delta.map((n,i)=>{
+    if(!n)return '';
+    const x=i%2?68:32,y=Math.floor(i/2)*32+18;
+    const color=n>0?'#ba2f10':'#006298';
+    return `<path d="M50 50 Q${x} 50 ${x} ${y}" stroke="#fff5d2" stroke-width="2.6"/>
+      <path d="M50 50 Q${x} 50 ${x} ${y}" stroke="${color}" stroke-width="1.25"/>
+      <path d="M${x} ${y}l${i%2?-4:4} -2v4Z" fill="${color}" stroke="#fff5d2" stroke-width=".4"/>`;
+  }).join('')??'';
+  el('city').innerHTML=blocks+desks+`<svg aria-hidden="true" viewBox="0 0 100 100" fill="none" preserveAspectRatio="none">${routes}</svg>`;
+}
+el('inherited').onclick=e=>{
+  const target=e.target.closest('[data-trace]');
+  if(!target)return;
+  tracing=Number(target.dataset.trace);
+  render();
+  el('inherited').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+};
 function render() {
   const finished=state.lost || round>horizon;
   const water={};
@@ -182,27 +223,31 @@ function render() {
   el('trial').hidden=!trial||!finished;
   if(trial)el('advance').textContent=trial.attempts.length?'Compare both campaigns':'Record and play second calendar';
   const prefix=trial?'Pair '+(trial.attempts.length+1)+' / 2 · ':'';
-  el('round').innerHTML='<strong>'+prefix+'Seed '+board.seed+' · '+(finished?'Final':'Round '+round+' / '+horizon)+'</strong>'+
+  el('round').innerHTML='<strong>'+prefix+(finished?'Final':'Round '+round+' / '+horizon)+'</strong>'+
     (finished?'':'<small>+1 all · +3 to '+calendar[round-1]+'</small>');
   el('surges').innerHTML=calendar.map((row,i)=>
     '<li class="'+(i+1===round?'current':'')+'">'+row+'</li>').join('');
   el('water').innerHTML=wallboard(preview,water);
   el('resources').innerHTML=`<div>Coverage<b>${state.coverage} / 71</b></div>
     <div>Authority<b>${state.authority} / 10</b></div>
-    <div>Reserve<b class="reserve">${state.reserve} / 9</b></div>`;
+    <div>Reserve<b>${state.reserve} / 9</b></div>`;
   el('inherited').innerHTML=finished?'':writs();
   el('draft').hidden=finished;
   el('finish').textContent='';
   el('last').hidden=!signed.length;
-  el('replies').replaceChildren(...signed.map(reply=>{
+  el('replies').replaceChildren(...archive.flatMap(({turn,order,replies})=>replies.map(reply=>{
     const article=document.createElement('article');
     const north=reply.actor==='V';
     const next=north?'South':'Central';
-    article.innerHTML='<div class="line"><b>'+(north?'North':'South')+' · '+label(reply.action)+
+    const moves=trace(reply.before,north?0:2,reply.action);
+    article.innerHTML=(north?'<h3>Round '+turn+' · Central '+label(order)+'</h3>':'')+'<div class="line"><b>'+(north?'North':'South')+' · '+label(reply.action)+
       '</b><strong>'+next+' gets '+shifts(Number(reply.action[1]))+'</strong></div>'+explain(reply);
+    article.insertAdjacentHTML('beforeend','<p>'+moves.map(row=>label(row.order)+' → '+describe(row)).join(' · ')+'</p>');
     return article;
-  }));
+  })));
   if (finished) {
+    city(state.p,null,null);
+    el('reading').textContent='Final levels';
     const win=verdict(state).win;
     if(win&&!trial&&calendars.some(row=>row.seed===board.seed)){
       const alternative=match(calendars,board.seed,plan)?.[1];
@@ -227,13 +272,24 @@ function render() {
   const other=(draft[0]==='L'?'R':'L')+draft[1];
   const alt=forecast(state,other,round,board.scenario).next;
   const floods=s=>s.p.filter(n=>n>=5).length;
+  const effects=trace({...state,p:water.arrivals},1,draft);
+  const row=effects.find(x=>x.slot===tracing)??effects.at(-1);
+  city(result.p,alt.p,row);
+  el('reading').textContent='Central · '+label(row.order)+' → '+describe(row);
+  el('typed').textContent='Writ '+String(round).padStart(2,'0')+' · '+label(draft);
+  el('undo').disabled=!edits.length;
+  for(const b of el('scope').children){
+    b.classList.toggle('extra',+b.value>state.ceiling);
+    b.classList.toggle('torn',+b.value>+draft[1]);
+    b.title=shifts(+b.value)+' · '+Math.max(0,+b.value-state.ceiling)+' authority';
+  }
   el('alternative').innerHTML=`<b>With ${label(other)} instead</b> · Central leaves ${alt.reserve} reserve and ${floods(alt)} ward${floods(alt)===1?'':'s'} at 5+. North and South act before scoring.`;
   el('limit').textContent=shifts(state.ceiling)+' free';
   el('deltas').innerHTML=`<div>Wards at 5+<b>${floods(result)}</b>was ${floods(state)}</div>
     <div>Authority<b>${result.authority}</b>cost ${preview.cost}</div>
     <div>Reserve<b>${result.reserve}</b>was ${state.reserve}</div>`;
   el('cost').textContent='After Central · North can call up to '+shifts(Number(draft[1]))+'.';
-  el('sign').textContent='Sign '+label(draft);
+  el('sign').textContent='File '+label(draft);
 
 }
 
@@ -269,18 +325,45 @@ el('select').onsubmit=event=>{
 };
 for (const button of document.querySelectorAll('.buttons button')) {
   button.onclick=()=>{
+    const previous=draft;
     draft=button.parentElement.id==='verb'?button.value+draft[1]:draft[0]+button.value;
+    if(previous!==draft)edits.push(previous);
+    tracing=2;
     render();
   };
 }
-el('sign').onclick=()=>{
-  signed=[];
-  state=step(state,draft,round,board.scenario,reply=>signed.push(reply));
-  plan.push(draft);
-  round++;
-  if (!orders(state).includes(draft)) draft=draft[0]+state.ceiling;
-  render();
-  el('round').focus();
+el('undo').onclick=()=>{
+  if(!edits.length)return;
+  draft=edits.pop();tracing=2;render();
 };
-
+el('sign').onclick=()=>{
+  const replies=[];
+  const settled=step(state,draft,round,board.scenario,reply=>replies.push(reply));
+  const chair=i=>document.querySelector('[data-chair="'+i+'"]');
+  play((fly,animate)=>{
+    fly(el('sign'),chair(1),'<i class="spike"></i>',0,300);
+    for(const [index,reply] of replies.entries()){
+      const actor=index===0?0:2,start=index*330+170;
+      const dest=chair(actor);
+      animate(dest.querySelector('em'),[{opacity:1},{opacity:0}],130,start);
+      fly(chair(index===0?1:0),dest,'<i class="envelope"></i>',start,260);
+      const effects=trace(reply.before,actor,reply.action);
+      effects.forEach((effect,k)=>effect.delta.forEach((change,i)=>{
+        if(!change)return;
+        const ward=document.querySelector('[data-ward="'+i+'"]');
+        fly(dest,ward,'<b class="hit">'+(change>0?'+':'')+change+'</b>',start+60+35*k,290);
+        animate(ward,[{filter:'brightness(1.6)'},{filter:'none'}],200,start+250);
+      }));
+    }
+    fly(document.querySelector('[data-trace="0"]'),el('sign'),'<i class="spike"></i>',670,330);
+  },()=>{
+    signed=replies;
+    archive.unshift({turn:round,order:draft,replies});
+    state=settled;plan.push(draft);round++;
+    edits=[];tracing=2;
+    if(!orders(state).includes(draft))draft=draft[0]+state.ceiling;
+    render();
+    el('round').focus();
+  });
+};
 start(0);

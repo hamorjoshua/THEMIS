@@ -11,11 +11,8 @@
 <body>
 <main>
   <header>
-    <div class="edition">
-      <span>THEMIS</span>
-      <button id="choose" aria-haspopup="dialog">Calendars</button>
-    </div>
-    <h1>Until Further<br>Notice</h1>
+    <button id="cover" aria-label="Title screen"><img alt="" src="dispatch.svg">Until Further Notice</button>
+    <button id="choose" aria-haspopup="dialog">Calendars</button>
   </header>
   <p id="loading" role="status">Verifying the calendar…</p>
   <section id="desk" hidden>
@@ -23,19 +20,17 @@
       <div class="board">
         <div class="line" id="round" tabindex="-1"></div>
         <div id="resources" class="stats"></div>
-        <div class="paper">
-          <table id="water" aria-label="Ward water levels"></table>
-          <div class="key"><span>0–1 earns coverage</span><b>5+ costs authority</b></div>
-        </div>
+        <div id="city" aria-label="Ward embankments"></div>
+        <div id="reading"></div>
         <section id="inherited" aria-label="Orders in force"></section>
       </div>
       <div class="desk">
         <section id="draft">
-          <p id="alternative" class="counter"></p>
           <div class="clipboard">
-            <div class="line"><h2>Central ordinance</h2><span id="limit"></span></div>
+            <div class="line"><h2 id="typed"></h2><span id="limit"></span></div>
             <div role="group" aria-label="New Central order" class="buttons" id="verb">
-              <button value="L">Levy<small>+2 reserve · +1 outside</small></button><button value="R">Relief<small>−1 reserve · pump 2</small></button>
+              <button value="L">Levy<small>+2 reserve · +1 outside</small></button>
+              <button value="R">Relief<small>−1 reserve · pump 2</small></button>
             </div>
             <div role="group" aria-label="Shifts on the new order" class="buttons" id="scope">
               <button value="1">1 shift</button><button value="2">2 shifts</button><button value="3">3 shifts</button>
@@ -44,10 +39,15 @@
               <div id="deltas" class="stats"></div>
               <p id="cost"></p>
             </div>
-            <button id="sign" class="primary"></button>
+            <div class="actions"><button id="undo">Undo</button><button id="sign" class="primary"></button></div>
+            <p id="alternative" class="counter"></p>
           </div>
         </section>
-        <section id="last" hidden><h2>Last signed round</h2><div id="replies"></div></section>
+        <details id="last" hidden><summary>Archive · signed rounds</summary><div id="replies"></div></details>
+        <details data-wide><summary>Water ledger</summary>
+          <p>Read the walls from current water to the end of Central’s sitting. The flood line is five. A pale notch marks the other stamp. Tap a writ to trace its effects. North and South open their envelopes only after signing.</p>
+          <table id="water" aria-label="Ward water levels"></table>
+        </details>
         <p id="finish" role="status"></p>
         <section id="rematch" hidden>
           <p id="challenge"></p>
@@ -71,12 +71,13 @@
           <summary>Standing orders and surge calendar</summary>
           <p>Each round adds one water to every ward and three more to the listed wards.</p>
           <ol id="surges"></ol>
+          <p id="counts" role="status"></p>
           <p>Central, North and South each run standing duty, the two inherited orders and their own draft in order. A three-shift order becomes standing duty for six sittings on retirement, replacing any previous duty.</p>
           <p>Levy adds water outside and builds reserves. Relief spends reserves to pump water. North serves A and B, Central C and D, South E and F.</p>
           <p>At close, each ward at 0 or 1 earns one coverage. Each ward at 5 or more costs one authority. On even rounds, if all wards are at 2 or below, regain one authority.</p>
           <p>Standard requires at least 71 coverage, 5 authority and every ward at 2 or below after round 12.</p>
         </details>
-        <p id="counts" role="status"></p>
+
       </div>
     </div>
   </section>
@@ -99,5 +100,12 @@
     </form>
   </dialog>
 </main>
+<dialog id="intro" aria-labelledby="bookTitle">
+  <div class="painting"><span>THEMIS</span><h1 id="bookTitle">Until Further Notice</h1></div>
+  <p>Issue a writ and pass it around the table. End with 71 coverage, 5 authority and all six wards at two or below.</p>
+  <p class="tip">Tap any writ to trace its effects. Stamp your order, choose its shifts and file it to open the rivals’ envelopes.</p>
+  <button class="primary" autofocus>Take your seat</button>
+</dialog>
+<button id="skip" hidden>Skip animation</button>
 </body>
 </html>

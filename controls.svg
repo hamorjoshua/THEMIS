@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24" viewBox="0 0 120 24" fill="none" stroke="black" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+  <g id="chevron" transform="translate(0 0)"><path d="m6 9 6 6 6-6" stroke-width="2.6"/></g>
+  <g id="stamp" transform="translate(24 0)"><path d="M9 12c1-3-1-5-1-7 0-4 8-4 8 0 0 2-2 4-1 7h3q3 0 3 3v2H3v-2q0-3 3-3ZM5 21h14"/></g>
+  <g id="levy" transform="translate(48 0)"><path d="M12 14V3M7 8l5-5 5 5M3 13v7h18v-7M6 16h12"/></g>
+  <g id="relief" transform="translate(72 0)"><path d="M5 17q-1-4 5-14l4 6M5 17q1 4 5 4m8-11v11m-4-4 4 4 4-4"/></g>
+  <g id="check" transform="translate(96 0)"><path d="m4 12 5 5L20 6" stroke-width="3.3"/></g>
+</svg>
