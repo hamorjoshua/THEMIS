@@ -3,7 +3,10 @@ import {sitting,initial,orders,horizon,verdict,step} from './tools/balance/game.
 import {forecast,label,shifts,explain} from './tools/balance/forecast.mjs';
 import {match,comparePair} from './tools/balance/pair.mjs';
 import {bandFloor} from './tools/balance/routes.mjs';
+import {createTips} from './tips.mjs';
+import {hints} from './hints.mjs';
 
+const guide=createTips('THEMIS',hints);
 const el=id=>document.getElementById(id);
 const wards='ABCDEF';
 const number=n=>n.toLocaleString('en-US');
@@ -118,6 +121,7 @@ function start(seed,session=null) {
     if(verifying!==worker)return;
     if(data.error)return failed(data.error);
     verifying=null;
+    guide.restart();
     signed=[];archive=[];edits=[];tracing=2;
     submit.disabled=false;
     trial=session;
@@ -259,6 +263,7 @@ function render() {
     return article;
   })));
   if (finished) {
+    guide.update({turn:round,done:true});
     city(state.p,null);
     el('reading').textContent='Final levels';
     const win=verdict(state).win;
@@ -288,6 +293,25 @@ function render() {
   const effects=trace({...state,p:water.arrivals},1,draft);
   const row=effects.find(x=>x.slot===tracing)??effects.at(-1);
   city(result.p,alt.p,effects);
+  // While the first reply is being explained, replay just the player's
+  // inherited writ at North. Never reveal an unsigned response.
+  let flow=false;
+  if(round===2 && signed.length){
+    const north=signed[0];
+    const inherited=trace(north.before,0,north.action).filter(row=>row.slot===1);
+    flow=inherited.some(row=>row.delta.some(Boolean));
+    el('city').querySelector('svg').insertAdjacentHTML('beforeend',
+      '<g class="north-reply">'+arrows(inherited,0,1)+'</g>');
+  }
+  const {extra}=board.scenario;
+  const previous=new Set(extra.slice(0,round).flat());
+  // Keep the forecast visible even if another mechanic has this round's note.
+  const incoming=extra[round]?.filter(i=>!previous.has(i))??[];
+  const surge=incoming[0];
+  if(incoming.length){
+    el('round').querySelector('small').textContent+=' · Next +3 '+incoming.map(i=>wards[i]).join(' ');
+  }
+  guide.update({turn:round,flow,low:state.p.findIndex(n=>n<=1),cost:preview.cost,left:state.left,surge});
   el('reading').textContent='Central · '+label(row.order)+' → '+describe(row);
   el('typed').textContent='Writ '+String(round).padStart(2,'0')+' · '+label(draft);
   el('undo').disabled=!edits.length;
