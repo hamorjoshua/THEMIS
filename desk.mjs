@@ -165,7 +165,7 @@ function writs(){
     const expiry=['after Central','after North','after South'][i];
     const duty=order[1]==='3'?' Then 1 shift for up to 6 sittings.':'';
     return `<div><small>${['Oldest','Newer','Your draft'][i]}</small>
-      <b>${label(order)}</b><span>${i===2?'Central':'Writ'}</span>
+      <b data-action="${order[0]}">${label(order)}</b><span>${i===2?'Central':'Writ'}</span>
       <small>Ends ${expiry}.${duty}</small></div>`;
   }).join('');
   return `<div class="line"><b>Orders in force</b><small>Standing · ${standing}</small></div>
@@ -189,7 +189,7 @@ function render() {
   el('water').innerHTML=wallboard(preview,water);
   el('resources').innerHTML=`<div>Coverage<b>${state.coverage} / 71</b></div>
     <div>Authority<b>${state.authority} / 10</b></div>
-    <div>Reserve<b class="reserve">${state.reserve} / 9</b></div>`;
+    <div>Reserve<b>${state.reserve} / 9</b></div>`;
   el('inherited').innerHTML=finished?'':writs();
   el('draft').hidden=finished;
   el('finish').textContent='';

@@ -100,14 +100,20 @@ header {
   text-shadow:0 1px 4px #080706b3;
 }
 .edition { display:flex; align-items:center; gap:10px; color:var(--gold); margin:0 0 -3px }
-.edition span { letter-spacing:.18em; font-weight:700; font-size:12px }
-.edition span:after { content:''; display:inline-block; width:1px; height:11px; background:currentColor; vertical-align:middle; margin-left:9px }
+.edition span { display:flex; align-items:center; gap:6px; letter-spacing:.18em; font-weight:700; font-size:12px }
+.edition span:before { content:''; width:23px; height:23px; background:url(dispatch.svg) center/contain no-repeat; filter:drop-shadow(0 1px 1px #0008) }
+.edition span:after { content:''; display:inline-block; width:1px; height:11px; background:currentColor; margin-left:3px }
+.edition button:before {
+  content:''; position:absolute; inset:9px 0; border-radius:4px;
+  background:#100e1854; box-shadow:inset 0 0 0 1px #ffe4ab38; z-index:-1;
+}
 .edition button {
+  position:relative; isolation:isolate;
   display:flex; align-items:center; gap:7px;
   color:#fff7e4; background:none; border:none; box-shadow:none; text-shadow:inherit;
-  font:600 14px var(--text); padding:0 3px;
+  font:600 14px var(--text); padding:0 6px;
 }
-.edition button:after { content:''; width:6px; height:6px; transform:rotate(45deg); border:solid var(--gold); border-width:0 2px 2px 0; margin-bottom:3px }
+.edition button:after { content:''; width:15px; height:15px; background:var(--gold); -webkit-mask:url(controls.svg) left center/auto 100% no-repeat; mask:url(controls.svg) left center/auto 100% no-repeat }
 h1 { font-size:clamp(27px,7.9vw,44px); line-height:.94; letter-spacing:-.025em }
 .board > .line:first-child {
   padding:7px 0 5px;
@@ -135,8 +141,12 @@ details { border-top:1px solid var(--edge); margin-top:9px }
 details+details { margin-top:0 }
 summary { display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; font-weight:600 }
 summary::-webkit-details-marker { display:none }
-summary:after { content:'+'; font:20px var(--text); color:var(--accent) }
-details[open] summary:after { content:'−' }
+summary:after {
+  content:''; flex:none; width:18px; height:18px; background:var(--accent);
+  -webkit-mask:url(controls.svg) left center/auto 100% no-repeat;
+  mask:url(controls.svg) left center/auto 100% no-repeat;
+}
+details[open] summary:after { transform:rotate(180deg) }
 dialog {
   background:var(--grain),var(--paper); color:var(--ink);
   width:min(92vw,430px); max-height:90dvh; overflow:auto;
@@ -181,8 +191,12 @@ h2 { font-size:22px }
 #error,#problem,#finish { color:var(--accent) }
 #round small,.key,#limit,#cost { font-size:13px; font-weight:600 }
 .stats b { font:700 18px/1.18 var(--mono); letter-spacing:-.05em }
-.reserve:before { content:''; display:inline-block; width:13px; height:13px; margin-right:5px;
-  border-radius:50%; background:radial-gradient(at 35% 25%,#d2eeea,#206059 36%,#122721 80%); box-shadow:0 2px 1px #0007 }
+#resources div:before {
+  content:''; display:inline-block; width:17px; height:17px; margin:-3px 4px 0 0;
+  vertical-align:middle; background:url(badges.svg) left center/300% 100% no-repeat;
+}
+#resources div:nth-child(2):before { background-position:center }
+#resources div:last-child:before { background-position:right center }
 
 /* Enamel gauge panel */
 .paper {
@@ -201,16 +215,29 @@ h2 { font-size:22px }
 #water tr:nth-child(3) th,#water tr:nth-child(4) th,#water thead th:last-child { background:#1d5557; color:#fff8e4 }
 #water td.low { color:#004a40; background:#b7dac6 }
 #water td.danger { color:#8e1d14; background:repeating-linear-gradient(-45deg,#a524181b 0 2px,transparent 2px 5px),#f9caa6 }
+/* The striped staff is fixed. Only the water column changes height. */
 td i {
-  display:inline-block; width:13px; height:21px; position:relative; margin-right:6px; vertical-align:middle;
-  border:1px solid #193339; border-radius:2px; overflow:hidden; background:#fffced; box-shadow:inset 0 2px 3px #142f3544;
+  display:inline-block; width:15px; height:21px; position:relative; margin-right:6px; vertical-align:middle;
+  border:1px solid #213739; border-radius:2px; overflow:hidden; background:#fffceb;
+  box-shadow:0 1px #fffc,inset 1px 1px 2px #47331655;
 }
-td i:before { content:''; position:absolute; bottom:0; left:0; width:100%; height:var(--height); background:#23879a; box-shadow:inset 0 1px #112b32 }
-td i:after { content:''; position:absolute; inset:0 0 0 56%; background:repeating-linear-gradient(0deg,#16343b 0 1px,transparent 1px 4px) }
-.danger i:before { background:#cd452f }
+td i:before {
+  content:''; position:absolute; bottom:0; left:0; width:67%; height:var(--height);
+  background:linear-gradient(90deg,#fff3,transparent 32%,#0002),var(--water,#21829c);
+  box-shadow:inset 0 1px #132e39;
+}
+td i:after {
+  content:''; position:absolute; inset:0 0 0 66%; border-left:1px solid #283c3c;
+  background:repeating-linear-gradient(0deg,#173439 0 12.5%,#fffbee 12.5% 25%);
+}
+.low { --water:#1e7467 }
+.danger { --water:#c13922 }
 .key { display:flex; gap:12px; justify-content:center; padding-top:5px; color:#b4edd0 }
 .key b { color:#ffb590 }
-.key > *:before { content:''; display:inline-block; width:7px; height:7px; margin-right:5px; background:currentColor; border-radius:50% }
+.key b:before {
+  content:''; display:inline-block; width:0; height:0; margin-right:5px; border:5px solid transparent;
+  border-top:none; border-bottom:9px solid currentColor;
+}
 
 /* Orders held on a brass clip rail */
 #inherited { margin:10px 0 }
@@ -220,8 +247,13 @@ td i:after { content:''; position:absolute; inset:0 0 0 56%; background:repeatin
   background:linear-gradient(#624821,#e3c87a 3px,#856128 10px,#3f321e 11px,transparent 12px); padding:6px 3px 0;
 }
 .rail div { position:relative; background:var(--grain),#fff8e5; border-bottom:2px dashed #ad9870; padding:7px 6px 5px; box-shadow:1px 2px 4px #432b1744 }
-.rail div:before { content:''; width:24px; height:9px; position:absolute; top:-6px; left:calc(50% - 12px); border:1px solid #73592e;
-  background:linear-gradient(#f4d589,#947033,#f6d484); box-shadow:0 2px 2px #30231770 }
+.rail div:before {
+  content:''; width:24px; height:9px; position:absolute; top:-6px; left:calc(50% - 12px);
+  border:1px solid #674521; border-radius:2px;
+  background:radial-gradient(circle at 50% 50%,#573513 1px,#f6d28d 2px,transparent 2.5px),
+    linear-gradient(#ffe7a3,#957036 50%,#ddae59 75%,#f6d484);
+  box-shadow:0 2px 2px #30231770;
+}
 .rail b { display:block; margin:2px 0; font:700 18px/1 var(--display) }
 .rail small { line-height:1.15 }
 .rail span {
@@ -234,7 +266,15 @@ td i:after { content:''; position:absolute; inset:0 0 0 56%; background:repeatin
 #verb { grid-template-columns:1fr 1fr }
 .buttons button { padding:3px 2px 6px; background:linear-gradient(#fff8e2,#d1c4a6); box-shadow:inset 0 -4px #978567; border:none; line-height:1.15 }
 .buttons button[aria-pressed=true] { background:linear-gradient(#103c3f,#226063); box-shadow:inset 0 3px 5px #081e1e; color:white }
-.buttons button[aria-pressed=true]:before { content:''; display:inline-block; margin-right:6px; height:8px; width:8px; border-radius:50%; background:#ffca61; box-shadow:0 0 6px #ffba43 }
+#scope button:before {
+  content:''; display:inline-block; margin-right:6px; height:9px; width:9px; border-radius:50%;
+  background:radial-gradient(at 40% 30%,#eee4cd,#857966 45%,#5e5b4f);
+  box-shadow:0 0 0 1px #555345,inset 0 1px 2px #34281777;
+}
+#scope button[aria-pressed=true]:before {
+  background:radial-gradient(at 40% 30%,#fffacb,#ffca61 45%,#ed9034);
+  box-shadow:0 0 0 1px #53300c,0 0 7px #ffba43;
+}
 .buttons small { font-weight:500 }
 #verb button { font-size:17px }
 #cost { text-align:center; margin:0 0 5px }
@@ -261,7 +301,7 @@ input,label { display:block; width:100%; margin:6px 0 }
 @media(min-width:480px) {
   #water { font-size:16px }
   #water td { font-size:18px; padding-block:4px }
-  #water i { height:25px; width:15px }
+  #water i { height:25px; width:17px }
   #inherited .line { margin-block:16px 9px; font-size:17px }
   .rail b { font-size:21px }
   .rail div { padding:10px 9px 7px }
@@ -282,4 +322,28 @@ input,label { display:block; width:100%; margin:6px 0 }
   .counter { margin:6px 0; padding-block:5px }
   .buttons { margin-top:4px }
   .stats { padding-block:5px }
+}
+
+/* Each column of controls.svg holds a 24-unit symbol. The ink follows the control state. */
+#sign::before,
+:is([data-action=L],#verb [value=L])::before,
+:is([data-action=R],#verb [value=R])::before,
+.key span::before {
+  content:''; display:inline-block; vertical-align:middle;
+  width:var(--size,18px); height:var(--size,18px); margin:-.16em 5px 0 0;
+  background:currentColor;
+  --offset:calc(var(--size,18px) * var(--column) * -1);
+  -webkit-mask:url(controls.svg) var(--offset) center/auto 100% no-repeat;
+  mask:url(controls.svg) var(--offset) center/auto 100% no-repeat;
+}
+#sign::before { --column:1; --size:21px } /* stamp */
+:is([data-action=L],#verb [value=L])::before { --column:2; --size:18px } /* levy */
+:is([data-action=R],#verb [value=R])::before { --column:3; --size:18px } /* relief */
+.key span::before { --column:4; --size:14px } /* check */
+
+.rail [data-action=L]::before { color:#923716 }
+.rail [data-action=R]::before { color:#136679 }
+#verb [aria-pressed=true]::before { color:#ffca61 }
+@media(max-width:359px) {
+  .rail [data-action]::before { --size:15px; margin-right:3px }
 }
