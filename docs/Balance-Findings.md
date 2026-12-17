@@ -1,5 +1,13 @@
 # Until Further Notice · The first roster
 
+## Comparing two calendars
+
+Use the 48 published development boards only. For a selected calendar, keep the other members of its group. Divide the larger Standard route count by the smaller and choose the smallest ratio, breaking ties by seed. Each starting seed has a partner. Across the 48 selections the median ratio is 1.026 and the largest is 1.3154. Some calendars appear more than once. The overall range of route counts remains unchanged.
+
+Alternate which calendar comes first across participants. Ask for a difficulty rating after each campaign, including losses. Only after the second rating, report whether each winning sequence also wins unchanged on the other board. An illegal order breaks the transfer. A loss on the original board has no transfer result. The local export includes both plans so results can be replayed. Route counts alone cannot tell us how difficult a board feels.
+
+For a separate challenge after a **single** win, test the successful orders on other boards in the same group. Offer the closest one on which they fail. This is possible for 47 of 48 development seeds using one verified constructor plan per seed. For seed 0 the regular comparison uses 36, while the challenge for that plan uses 14. This deliberate selection makes the challenge unsuitable for estimating the rate of reuse. The independent 480-board benchmark is unchanged.
+
 The prior opening gave the most recent chair one shift and handed Central two. It also made some calendars unwinnable. With first surge A and the starting queue R1 T1 or T1 T1, even the best of the nine first orders gave at most three coverage. Eleven perfect rounds add 66, leaving a ceiling of 69. Those two queues, six second-stage rotations and 2,500 late calendars account for **30,000** impossible starts at a target of 70. This bound need not detect every bad start.
 
 The most recent chair now writes a two-shift order. Its roster is exactly what Central receives. The older order still has one shift. There are still nine starting pairs and 810,000 calendars. The [construction and replay](balance/THEMIS-cover.json) verified Standard on all of them with 8,555 different lines. It groups identical first eight rounds, then identical rounds nine and ten. It checks both final rounds on the actual calendar.

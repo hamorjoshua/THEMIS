@@ -36,6 +36,29 @@
       <button id="sign" class="primary"></button>
     </section>
     <p id="finish" role="status"></p>
+    <section id="rematch" hidden>
+      <p id="challenge"></p>
+      <button id="adapt">Play this calendar</button>
+    </section>
+    <section id="trial" hidden>
+      <form id="rate">
+        <label for="effort">How difficult was this calendar?</label>
+        <select id="effort" required>
+          <option value="">Choose a rating</option>
+          <option value="1">1 · Very easy</option><option value="2">2 · Easy</option>
+          <option value="3">3 · Moderate</option><option value="4">4 · Hard</option>
+          <option value="5">5 · Very hard</option>
+        </select>
+        <button class="primary" id="advance"></button>
+      </form>
+      <p id="problem" role="alert"></p>
+      <div id="review" hidden>
+        <h2>Pair results</h2>
+        <div id="comparison" aria-live="polite"></div>
+        <button id="save">Save pair results</button>
+        <p>Results stay in this tab until you start another campaign or reload. Saving downloads a JSON file.</p>
+      </div>
+    </section>
     <details>
       <summary>Standing orders and surge calendar</summary>
       <p>Each round adds one water to every ward and three more to the listed wards.</p>
@@ -59,6 +82,12 @@
       <input id="seed" type="number" min="0" max="809999" required inputmode="numeric">
       <p id="error" role="alert"></p>
       <button class="primary" type="submit">Start a new campaign</button>
+      <hr>
+      <h2>Matched pair</h2>
+      <p id="match"></p>
+      <button type="button" id="pair">Play pair</button>
+      <button type="button" id="reverse">Play in reverse</button>
+      <p>Rate each campaign before comparing results. Starting a game replaces the current session.</p>
     </form>
   </dialog>
 </main>

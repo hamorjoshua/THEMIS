@@ -57,3 +57,10 @@ label { margin:16px 0 5px }
   main { padding:10px }
   #resources { font-size:13px }
 }
+
+#trial{background:var(--paper);padding:12px;border-left:3px solid var(--green)}
+#trial label{margin-top:0}
+#problem{color:#a24125}
+#picker{max-height:92dvh;overflow:auto}
+#picker hr{margin:16px 0;border:0;border-top:1px solid var(--rule)}
+#picker button{margin-bottom:4px}
