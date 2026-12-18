@@ -235,3 +235,5 @@ header { padding-top:calc(env(safe-area-inset-top) + 10px) }
 #city:has(.north-reply.tip-focus,[data-chair="0"].tip-focus) svg>.route { visibility:hidden }
 #city .north-reply.tip-focus { visibility:visible; outline-width:1px!important; outline-offset:1px!important }
 #city:has(.north-reply.tip-focus) [data-chair="0"] b { border:2px solid #ffdf78 }
+/* Tapping anywhere skips an animation, so the skip button is kept only for keyboards and screen readers. */
+#skip { width:1px; height:1px; min-width:0; min-height:0; padding:0; border:0; overflow:hidden; clip-path:inset(50%); opacity:0 }
