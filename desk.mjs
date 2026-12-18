@@ -5,8 +5,6 @@ import {match,comparePair} from './tools/balance/pair.mjs';
 import {bandFloor} from './tools/balance/routes.mjs';
 import {createTips} from './tips.mjs';
 import {hints} from './hints.mjs';
-import {report,outlook} from './tools/balance/story.mjs';
-import {tell,foresee} from './story-ui.mjs';
 import {createTerms} from './terms.mjs';
 import {glossary} from './glossary.mjs';
 
@@ -129,7 +127,6 @@ function start(seed,session=null) {
     verifying=null;
     guide.restart();
     signed=[];archive=[];edits=[];tracing=2;
-    tell(el('story'),null);
     submit.disabled=false;
     trial=session;
     plan=[];
@@ -333,7 +330,6 @@ function render() {
     <div>Authority<b>${result.authority}</b>cost ${preview.cost}</div>
     <div>Reserve<b>${result.reserve}</b>was ${state.reserve}</div>`;
   el('cost').textContent=preview.cost+' authority';
-  foresee(el('outlook'),'If you file:',outlook(result));
   el('sign').textContent='File '+label(draft);
 
 }
@@ -437,7 +433,6 @@ el('sign').onclick=()=>{
       `<b class="retired">${state.old}</b>`,105,150);
   },()=>{
     signed=replies;
-    tell(el('story'),report(state,settled,draft,round,replies),true);
     archive.unshift({turn:round,order:draft,replies});
     state=settled;plan.push(draft);round++;
     edits=[];tracing=2;
